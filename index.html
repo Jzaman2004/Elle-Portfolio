@@ -1,95 +1,1831 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elle</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Egshiglen (Elle) Otgonbayar — Fashion & Technical Designer</title>
+<meta name="description" content="Fashion design and technical development archive of Egshiglen (Elle) Otgonbayar. FIT-trained designer in New York working across womenswear, swimwear, and denim: draping, CAD flats, tech packs, POM specifications, and BOMs.">
+<meta property="og:title" content="Elle Otgonbayar — Fashion & Technical Designer">
+<meta property="og:description" content="Garment archive, technical packages, and atelier process. FIT AAS Fashion Design. New York.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F0E8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312110F'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-style='italic' font-size='19' fill='%23F4F0E8' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Egshiglen Otgonbayar",
+  "alternateName": "Elle Otgonbayar",
+  "jobTitle": "Fashion Designer & Assistant Technical Designer",
+  "url": "https://www.egshiglenotgonbayar.com",
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Fashion Institute of Technology" },
+  "address": { "@type": "PostalAddress", "addressLocality": "New York", "addressRegion": "NY" },
+  "email": "mailto:egshiglenotgonbayarr@gmail.com",
+  "telephone": "+1-201-920-4585",
+  "sameAs": ["https://www.linkedin.com/in/egshiglen-otgonbayar"]
+}
+</script>
+<style>
+/* =========================================================================
+   ATELIER DESIGN SYSTEM — NO SHADOWS, NO PILLS, ARCHIVAL HAIRLINE PRECISION
+   ========================================================================= */
+:root {
+  --bg: #F4F0E8;          /* Raw archival stock */
+  --paper: #FAF8F4;       /* Drafting sheet white */
+  --stone: #EAE4D9;       /* Recessed plate matte */
+  --ink: #12110F;         /* Deep charcoal ink */
+  --ink-soft: #3D3A35;    /* Editorial body ink */
+  --muted: #706A60;       /* Specimen metadata */
+  --line: rgba(18, 17, 15, .14);
+  --line-strong: rgba(18, 17, 15, .28);
+  --accent: #6E2420;      /* Oxblood atelier thread */
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: #ffffff;
-      background-image:
-        radial-gradient(circle at 15% 20%, rgba(244, 114, 182, 0.14), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(251, 207, 232, 0.28), transparent 45%);
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: #111111;
-      padding: 2rem;
-    }
+  --serif: "Cormorant Garamond", Didot, "Bodoni MT", Georgia, serif;
+  --sans: "Instrument Sans", -apple-system, Helvetica Neue, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    .card {
-      max-width: 780px;
-      width: 100%;
-      background: #ffffff;
-      border: 1.5px solid #111111;
-      border-radius: 20px;
-      padding: 4rem 4.5rem;
-      box-shadow: 10px 10px 0px #f472b6;
-      position: relative;
-    }
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --ease-in: cubic-bezier(.7, 0, .84, 0);
+  --pad: clamp(28px, 6.5vw, 96px);
+  --max: 1320px;
+  --nav-h: 58px;
+}
 
-    .accent-bar {
-      width: 48px;
-      height: 4px;
-      background: #f472b6;
-      border-radius: 999px;
-      margin-bottom: 2rem;
-    }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 15.5px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+body.lock { overflow: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--serif); font-weight: 400; letter-spacing: -.018em; line-height: .96; }
+p { margin: 0 0 1.15em; }
+p:last-child { margin-bottom: 0; }
+::selection { background: var(--accent); color: var(--paper); }
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
 
-    .message {
-      font-size: clamp(1.5rem, 2.4vw, 2.15rem);
-      line-height: 1.55;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      color: #111111;
-    }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+.mono {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.skip {
+  position: fixed; left: -999px; top: 10px; z-index: 300;
+  background: var(--ink); color: var(--paper); padding: 10px 16px; font-family: var(--mono); font-size: 11px;
+}
+.skip:focus { left: 10px; }
 
-    .name {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-weight: 600;
-      color: #db2777;
-    }
+/* Subtle uncoated paper texture — extremely restrained */
+.paper-grain {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+}
 
-    .signature {
-      display: inline-block;
-      margin-top: 1.5rem;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #111111;
-      background: #fce7f3;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      border: 1px solid #111111;
-    }
+/* =========================================================================
+   NAVIGATION MASTHEAD & READING PROGRESS
+   ========================================================================= */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 1.5px; z-index: 120; pointer-events: none; }
+.progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .1s linear; }
 
-    @media (max-width: 640px) {
-      .card {
-        padding: 2.5rem 2rem;
-        box-shadow: 6px 6px 0px #f472b6;
-      }
-    }
-  </style>
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--nav-h);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+  padding: 0 var(--pad);
+  background: rgba(244, 240, 232, .88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  transition: background .35s var(--ease);
+}
+.nav-left { display: flex; align-items: center; gap: 22px; }
+.brand {
+  font-family: var(--serif); font-size: 19px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap;
+}
+.brand em { font-style: italic; font-weight: 400; color: var(--accent); }
+.nyc-clock { display: inline-flex; align-items: center; gap: 8px; }
+.nyc-clock i { width: 5px; height: 5px; background: var(--accent); display: inline-block; }
+
+.nav-links { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 34px); }
+.nav-links a, .nav-links button {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted); padding: 6px 0; position: relative; transition: color .25s;
+}
+.nav-links a::after, .nav-links button::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: var(--ink);
+  transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease);
+}
+.nav-links a:hover, .nav-links button:hover, .nav-links a.on, .nav-links button.on { color: var(--ink); }
+.nav-links a:hover::after, .nav-links button:hover::after, .nav-links a.on::after, .nav-links button.on::after {
+  transform: scaleX(1); transform-origin: left;
+}
+
+.nav-right { display: flex; justify-content: flex-end; align-items: center; gap: 18px; }
+.nav-resume {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .13em; text-transform: uppercase;
+  border: 1px solid var(--line-strong); padding: 7px 13px; transition: background .3s var(--ease), color .3s var(--ease), border-color .3s;
+}
+.nav-resume:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.menu-btn {
+  display: none; font-family: var(--mono); font-size: 10.5px; letter-spacing: .15em; text-transform: uppercase;
+  border: 1px solid var(--line-strong); padding: 7px 12px;
+}
+
+/* Mobile Editorial Drawer */
+.drawer {
+  position: fixed; inset: 0; z-index: 150; background: var(--ink); color: var(--bg);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 20px var(--pad) 34px;
+  opacity: 0; pointer-events: none; transition: opacity .35s var(--ease);
+}
+.drawer.on { opacity: 1; pointer-events: auto; }
+.drawer-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(244,240,232,.18); padding-bottom: 16px; }
+.drawer-nav { display: flex; flex-direction: column; gap: 8px; margin: auto 0; }
+.drawer-nav a, .drawer-nav button {
+  font-family: var(--serif); font-size: clamp(2.4rem, 11vw, 4.2rem); line-height: 1.06;
+  text-align: left; color: var(--bg); border-bottom: 1px solid rgba(244,240,232,.12); padding: 10px 0;
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.drawer-nav button.on { color: var(--accent); }
+.drawer-nav span.mono { color: rgba(244,240,232,.48); }
+.drawer-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid rgba(244,240,232,.18); padding-top: 16px; }
+.drawer-foot .mono { color: rgba(244,240,232,.55); }
+
+@media (max-width: 960px) {
+  .nav { grid-template-columns: 1fr auto; }
+  .nyc-clock, .nav-links, .nav-resume { display: none; }
+  .menu-btn { display: inline-block; }
+}
+
+/* =========================================================================
+   MAIN STAGE & ROUTE PAPER TRANSITION
+   ========================================================================= */
+main {
+  position: relative; z-index: 2; padding-top: var(--nav-h);
+  transition: opacity .24s var(--ease), transform .24s var(--ease);
+}
+main.swapping { opacity: 0; transform: translateY(6px); }
+
+/* =========================================================================
+   HERO — FULL-VIEWPORT MAGAZINE COVER
+   ========================================================================= */
+.hero {
+  min-height: calc(100svh - var(--nav-h));
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding-top: clamp(16px, 2.4vw, 28px);
+  padding-bottom: clamp(22px, 3vw, 38px);
+  border-bottom: 1px solid var(--line);
+}
+.hero-folio {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding-bottom: 14px; border-bottom: 1px solid var(--line);
+}
+.hero-stage {
+  display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(24px, 4.5vw, 72px);
+  align-items: stretch; flex: 1; padding-top: clamp(22px, 3.2vw, 42px);
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: space-between; gap: clamp(24px, 4vw, 44px);
+}
+.hero-title {
+  font-size: clamp(3.35rem, 9.6vw, 9.4rem);
+  font-weight: 300; line-height: .96; letter-spacing: -.032em; padding-right: .08em;
+}
+.hero-title .ln { display: block; overflow: hidden; padding-bottom: .24em; margin-bottom: -.16em; }
+.hero-title .ln > span {
+  display: block; transform: translateY(108%);
+  transition: transform 1.05s var(--ease) var(--d, .04s);
+}
+body.in-view .hero-title .ln > span { transform: translateY(0); }
+.hero-title em { font-style: italic; font-weight: 300; color: var(--accent); padding-right: .04em; }
+
+.hero-sub {
+  max-width: 44ch;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.hero-lede {
+  font-size: clamp(16px, 1.35vw, 19.5px); line-height: 1.5; color: var(--ink-soft); margin-bottom: 24px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+.action-btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .15em; text-transform: uppercase;
+  padding: 13px 22px; border: 1px solid var(--ink);
+  position: relative; overflow: hidden; transition: color .35s var(--ease);
+}
+.action-btn span { position: relative; z-index: 1; }
+.action-btn::before {
+  content: ""; position: absolute; inset: 0; background: var(--ink);
+  transform: translateY(101%); transition: transform .42s var(--ease);
+}
+.action-btn:hover { color: var(--paper); }
+.action-btn:hover::before { transform: translateY(0); }
+
+.action-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
+  padding: 13px 6px; color: var(--ink); border-bottom: 1px solid transparent; transition: border-color .3s, color .3s;
+}
+.action-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+.hero-ledger {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+  padding-top: 18px; border-top: 1px solid var(--line);
+}
+.hero-ledger dt { font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.hero-ledger dd { margin: 0; font-size: 13px; color: var(--ink); line-height: 1.38; }
+
+.hero-right { display: flex; flex-direction: column; justify-content: space-between; }
+.hero-plate {
+  position: relative; flex: 1; min-height: 440px; max-height: 76vh;
+  border: 1px solid var(--line); background: var(--stone); padding: 10px;
+  display: flex; flex-direction: column;
+}
+.hero-plate-frame {
+  position: relative; flex: 1; overflow: hidden; background: var(--stone); cursor: zoom-in;
+}
+.hero-plate-frame img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+  clip-path: inset(0 0 100% 0); transform: scale(1.06);
+  transition: clip-path 1.15s var(--ease) .14s, transform 1.35s var(--ease) .14s;
+}
+body.in-view .hero-plate-frame img { clip-path: inset(0 0 0 0); transform: scale(1); }
+.hero-plate-frame:hover img { transform: scale(1.022); transition: transform .9s var(--ease); }
+.hero-plate-cap {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding-top: 10px;
+}
+
+@media (max-width: 960px) {
+  .hero { min-height: auto; }
+  .hero-stage { grid-template-columns: 1fr; gap: 28px; }
+  .hero-plate { max-height: none; min-height: 0; aspect-ratio: 4 / 5; }
+  .hero-ledger { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 540px) {
+  .hero-ledger { grid-template-columns: 1fr; gap: 12px; }
+}
+
+/* =========================================================================
+   SECTION ARCHITECTURE
+   ========================================================================= */
+.sec { padding: clamp(64px, 8.5vw, 132px) 0; }
+#technical { scroll-margin-top: calc(var(--nav-h) + 16px); }
+#about { scroll-margin-top: calc(var(--nav-h) + 16px); }
+.sec-tight { padding: clamp(46px, 6vw, 88px) 0; }
+.sec-head {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;
+  padding-bottom: 18px; margin-bottom: clamp(32px, 4.5vw, 60px); border-bottom: 1px solid var(--line);
+}
+.sec-head h2 { font-size: clamp(2.1rem, 4.2vw, 3.8rem); font-weight: 300; line-height: .96; }
+.sec-head h2 em { font-style: italic; color: var(--accent); }
+
+/* Square Architectural Mode Toggle */
+.view-toggle { display: inline-flex; border: 1px solid var(--line-strong); }
+.view-toggle button {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .15em; text-transform: uppercase;
+  padding: 8px 14px; color: var(--muted); transition: background .25s, color .25s;
+}
+.view-toggle button + button { border-left: 1px solid var(--line-strong); }
+.view-toggle button.on { background: var(--ink); color: var(--paper); }
+
+/* =========================================================================
+   SELECTED ARCHIVE — ASYMMETRIC LOOKBOOK SPREAD + INDEX LEDGER
+   ========================================================================= */
+.spread-grid {
+  display: grid; grid-template-columns: repeat(12, 1fr);
+  column-gap: clamp(18px, 3vw, 48px);
+  row-gap: clamp(48px, 7vw, 108px);
+  align-items: start;
+}
+.card { display: block; group: true; }
+.card[data-i="0"] { grid-column: 1 / span 7; }
+.card[data-i="1"] { grid-column: 8 / span 5; margin-top: clamp(0px, 8vw, 128px); }
+.card[data-i="2"] { grid-column: 1 / span 5; }
+.card[data-i="3"] { grid-column: 7 / span 6; margin-top: clamp(0px, 5vw, 76px); }
+
+.card-frame {
+  position: relative; overflow: hidden; background: var(--stone);
+  border: 1px solid var(--line); aspect-ratio: var(--ratio, 4/5);
+}
+.card-frame img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1.15s var(--ease);
+}
+.card:hover .card-frame img { transform: scale(1.03); }
+.card-tag {
+  position: absolute; top: 12px; left: 12px;
+  background: rgba(244, 240, 232, .92); border: 1px solid var(--line);
+  padding: 4px 9px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink);
+}
+.card-meta {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--line);
+}
+.card-title {
+  font-family: var(--serif); font-size: clamp(1.75rem, 2.8vw, 2.55rem); font-weight: 400; line-height: 1.02;
+  transition: color .3s, transform .5s var(--ease);
+}
+.card:hover .card-title { color: var(--ca, var(--accent)); transform: translateX(6px); }
+.card-sub { margin-top: 6px; font-size: 13.5px; color: var(--muted); max-width: 44ch; }
+
+@media (max-width: 860px) {
+  .spread-grid { grid-template-columns: 1fr; row-gap: 48px; }
+  .card[data-i="0"], .card[data-i="1"], .card[data-i="2"], .card[data-i="3"] {
+    grid-column: 1 / -1; margin-top: 0;
+  }
+}
+
+/* Archival Index Ledger View */
+.index-list { border-top: 1px solid var(--line); }
+.index-head {
+  display: grid; grid-template-columns: 56px 1.2fr 1fr 140px 44px; gap: 18px;
+  padding: 12px 0; border-bottom: 1px solid var(--line);
+}
+.idx-row {
+  position: relative; display: grid; grid-template-columns: 56px 1.2fr 1fr 140px 44px;
+  align-items: center; gap: 18px;
+  padding: clamp(22px, 2.8vw, 34px) 0; border-bottom: 1px solid var(--line);
+  transition: background .35s var(--ease);
+}
+.idx-row:hover { background: rgba(18, 17, 15, .025); }
+.idx-row h3 {
+  font-size: clamp(1.85rem, 3.8vw, 3.3rem); font-weight: 300; line-height: 1;
+  transition: transform .5s var(--ease), color .35s;
+}
+.idx-row:hover h3 { transform: translateX(12px); color: var(--ra, var(--accent)); }
+.idx-row .arw { justify-self: end; font-family: var(--mono); font-size: 15px; color: var(--muted); transition: transform .4s var(--ease), color .3s; }
+.idx-row:hover .arw { transform: translateX(6px); color: var(--ink); }
+
+@media (max-width: 860px) {
+  .index-head { display: none; }
+  .idx-row { grid-template-columns: 42px 1fr; gap: 8px 14px; }
+  .idx-row .idx-cat, .idx-row .idx-season { grid-column: 2; }
+  .idx-row .arw { display: none; }
+}
+
+/* Floating Archival Plate Preview — Crisp Hairline Matte, ZERO Drop Shadow */
+#peek {
+  position: fixed; top: 0; left: 0; width: 280px; z-index: 90; pointer-events: none;
+  background: var(--paper); border: 1px solid var(--ink); padding: 8px;
+  opacity: 0; transition: opacity .28s var(--ease);
+}
+#peek.on { opacity: 1; }
+#peek .peek-frame { aspect-ratio: 4/5; overflow: hidden; background: var(--stone); }
+#peek img { width: 100%; height: 100%; object-fit: cover; }
+#peek .peek-bar { display: flex; justify-content: space-between; padding-top: 7px; }
+@media (hover: none) { #peek { display: none; } }
+
+/* =========================================================================
+   TECHNICAL DOSSIER — INTERACTIVE DRAFTING SPECIMEN TABLE
+   ========================================================================= */
+.dossier-band {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.dossier-grid {
+  display: grid; grid-template-columns: .92fr 1.08fr; gap: clamp(28px, 5vw, 76px); align-items: start;
+}
+.spec-tabs { border-top: 1px solid var(--line); }
+.spec-tab {
+  width: 100%; text-align: left; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px;
+  align-items: baseline; padding: 18px 12px; border-bottom: 1px solid var(--line);
+  transition: background .3s var(--ease), color .25s;
+}
+.spec-tab:hover { background: rgba(18, 17, 15, .03); }
+.spec-tab.on { background: var(--ink); color: var(--paper); }
+.spec-tab.on .mono { color: rgba(250, 248, 244, .65); }
+.spec-tab-title { font-family: var(--serif); font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.08; }
+
+.spec-meta-box {
+  margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line);
+}
+.spec-kv { display: grid; grid-template-columns: 120px 1fr; gap: 10px 16px; font-size: 13.5px; }
+.spec-kv dt { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+.spec-kv dd { margin: 0; color: var(--ink-soft); }
+
+.drafting-stage {
+  border: 1px solid var(--line-strong); background: #fff; padding: clamp(12px, 2vw, 22px);
+  position: relative;
+}
+.drafting-stage::before, .drafting-stage::after {
+  content: "+"; position: absolute; font-family: var(--mono); font-size: 11px; color: var(--muted); line-height: 1;
+}
+.drafting-stage::before { top: 6px; left: 8px; }
+.drafting-stage::after { bottom: 6px; right: 8px; }
+.drafting-img-wrap {
+  aspect-ratio: 4/3; background: #fff; overflow: hidden; cursor: zoom-in;
+  display: grid; place-items: center; border: 1px solid var(--line);
+}
+.drafting-img-wrap img {
+  width: 100%; height: 100%; object-fit: contain; padding: 10px;
+  transition: opacity .3s var(--ease), transform .7s var(--ease);
+}
+.drafting-img-wrap:hover img { transform: scale(1.018); }
+.drafting-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+@media (max-width: 940px) {
+  .dossier-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================================================
+   ATELIER STATEMENT BAND
+   ========================================================================= */
+.statement-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 96px); align-items: start;
+}
+.statement-quote {
+  font-family: var(--serif); font-size: clamp(2.2rem, 4.4vw, 4.1rem); font-weight: 300; line-height: 1.02;
+}
+.statement-quote em { font-style: italic; color: var(--accent); }
+.prose { max-width: 58ch; font-size: clamp(15.5px, 1.15vw, 17.5px); color: var(--ink-soft); }
+@media (max-width: 860px) { .statement-grid { grid-template-columns: 1fr; } }
+
+/* =========================================================================
+   PLATES & EDITORIAL FIGURES (CASE STUDIES)
+   ========================================================================= */
+.fig { margin: 0; }
+.fig-wrap {
+  position: relative; overflow: hidden; background: var(--stone);
+  border: 1px solid var(--line); aspect-ratio: var(--ratio, 4/5);
+}
+.fig-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1.15s var(--ease);
+}
+.fig[data-zoom] .fig-wrap { cursor: zoom-in; }
+.fig[data-zoom]:hover .fig-wrap img { transform: scale(1.025); }
+
+.fig.doc .fig-wrap { background: #fff; border: 1px solid var(--line-strong); }
+.fig.doc .fig-wrap img { object-fit: contain; padding: 12px; }
+
+.fig figcaption {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line);
+}
+.fig figcaption .cap-text { font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; }
+
+/* Asymmetric Print Spreads */
+.spread-7-5 { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(18px, 2.8vw, 40px); align-items: start; }
+.spread-7-5 > :nth-child(2) { margin-top: clamp(0px, 6vw, 92px); }
+.spread-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(18px, 2.8vw, 40px); align-items: start; }
+.spread-5-7 > :nth-child(1) { margin-top: clamp(0px, 6vw, 92px); }
+.duo-even { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 32px); }
+.trio-stagger { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 28px); align-items: start; }
+.trio-stagger > :nth-child(2) { margin-top: clamp(0px, 3.8vw, 52px); }
+.inset-plate { max-width: 78%; margin-left: auto; }
+
+@media (max-width: 780px) {
+  .spread-7-5, .spread-5-7, .duo-even, .trio-stagger { grid-template-columns: 1fr; }
+  .spread-7-5 > :nth-child(2), .spread-5-7 > :nth-child(1), .trio-stagger > :nth-child(2) { margin-top: 0; }
+  .inset-plate { max-width: 100%; }
+}
+
+/* =========================================================================
+   CASE STUDY ARCHITECTURE
+   ========================================================================= */
+.case-head { padding: clamp(28px, 4.5vw, 58px) 0 clamp(24px, 3.2vw, 40px); }
+.back-link {
+  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--muted); transition: color .25s;
+}
+.back-link:hover { color: var(--accent); }
+.case-title-row {
+  display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end;
+  border-top: 1px solid var(--line); padding-top: 22px;
+}
+.case-head h1 { font-size: clamp(2.8rem, 8.2vw, 7.2rem); font-weight: 300; line-height: .9; }
+.case-sub { margin-top: 14px; font-size: clamp(15px, 1.35vw, 19px); color: var(--muted); max-width: 54ch; }
+
+.case-cover {
+  height: min(76vh, 820px); overflow: hidden; background: var(--stone);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.case-cover img { width: 100%; height: 100%; object-fit: cover; }
+
+.case-body {
+  display: grid; grid-template-columns: 248px 1fr; gap: clamp(32px, 5vw, 88px);
+  padding: clamp(44px, 6.5vw, 96px) 0;
+}
+.case-rail { position: sticky; top: calc(var(--nav-h) + 28px); align-self: start; }
+.case-rail dl { margin: 0; border-top: 1px solid var(--line); }
+.case-rail dt {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--muted); padding-top: 13px;
+}
+.case-rail dd {
+  margin: 4px 0 0; padding-bottom: 13px; border-bottom: 1px solid var(--line);
+  font-size: 13.5px; line-height: 1.48; color: var(--ink-soft);
+}
+
+.case-content > * { margin-bottom: clamp(38px, 5.5vw, 82px); }
+.case-content > *:last-child { margin-bottom: 0; }
+.case-intro {
+  font-family: var(--serif); font-size: clamp(1.55rem, 2.5vw, 2.35rem); font-weight: 400;
+  line-height: 1.28; color: var(--ink); max-width: 36ch;
+}
+.blk-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding-bottom: 10px; margin-bottom: 18px; border-bottom: 1px solid var(--line);
+}
+
+.pull-quote {
+  margin: 0; padding: 6px 0 6px clamp(20px, 3vw, 38px);
+  border-left: 1.5px solid var(--accent); max-width: 32ch;
+}
+.pull-quote p {
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: clamp(1.7rem, 3.2vw, 2.8rem); line-height: 1.15; color: var(--ink); margin-bottom: 12px;
+}
+
+/* Drafting Spec Table */
+.spec-table { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); }
+.spec-table th, .spec-table td { padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.spec-table tr:last-child th, .spec-table tr:last-child td { border-bottom: 0; }
+.spec-table th {
+  text-align: left; width: 32%; font-family: var(--mono); font-size: 10px; font-weight: 400;
+  letter-spacing: .13em; text-transform: uppercase; color: var(--muted); border-right: 1px solid var(--line);
+}
+.spec-table td { font-size: 14px; color: var(--ink-soft); }
+
+/* Lab-Dip Fabric Swatch Chips */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 12px; }
+.swatch { background: var(--paper); border: 1px solid var(--line); padding: 8px; }
+.swatch i { display: block; height: 96px; border: 1px solid rgba(18, 17, 15, .1); }
+.swatch-name { display: block; font-size: 12.5px; font-weight: 500; margin-top: 9px; line-height: 1.2; }
+.swatch-meta { display: flex; justify-content: space-between; margin-top: 4px; font-family: var(--mono); font-size: 9.5px; color: var(--muted); }
+
+/* Studio Process Steps */
+.steps {
+  counter-reset: st; list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 16px;
+}
+.steps li {
+  counter-increment: st; border-top: 1px solid var(--line-strong); padding-top: 12px;
+  font-size: 13.5px; color: var(--ink-soft);
+}
+.steps li::before {
+  content: "0" counter(st); display: block; font-family: var(--mono); font-size: 10px;
+  letter-spacing: .16em; color: var(--accent); margin-bottom: 7px;
+}
+
+/* Next Collection Strip */
+.case-next {
+  display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 20px;
+  border-top: 1px solid var(--line); padding: clamp(36px, 5vw, 68px) 0 clamp(54px, 7vw, 96px);
+}
+.case-next h2 {
+  font-size: clamp(2.2rem, 5.8vw, 4.8rem); font-weight: 300; margin-top: 8px;
+  transition: transform .5s var(--ease), color .35s;
+}
+.case-next:hover h2 { transform: translateX(12px); color: var(--accent); }
+
+@media (max-width: 940px) {
+  .case-title-row { grid-template-columns: 1fr; }
+  .case-body { grid-template-columns: 1fr; }
+  .case-rail { position: static; }
+}
+
+/* =========================================================================
+   DOSSIER / INFO PAGE
+   ========================================================================= */
+.info-layout {
+  display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(32px, 5.5vw, 88px); align-items: start;
+}
+.info-rail { position: sticky; top: calc(var(--nav-h) + 28px); }
+.direct-card {
+  margin-top: 18px; background: var(--paper); border: 1px solid var(--line); padding: 18px;
+}
+.direct-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px;
+}
+.direct-row:first-child { padding-top: 0; }
+.direct-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.copy-btn {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase;
+  border: 1px solid var(--line-strong); padding: 4px 8px; transition: background .25s, color .25s;
+}
+.copy-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.cv-block { border-top: 1px solid var(--line); padding: 24px 0; display: grid; grid-template-columns: 158px 1fr; gap: 20px; }
+.cv-block h4 { font-family: var(--sans); font-size: 15.5px; font-weight: 500; letter-spacing: -.01em; margin-bottom: 3px; }
+.cv-co { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
+.cv-block ul { margin: 0; padding-left: 16px; font-size: 14px; color: var(--ink-soft); }
+.cv-block li { margin-bottom: 7px; }
+
+.cap-matrix {
+  display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+}
+.cap-cell { padding: 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); }
+.cap-cell p { font-size: 13.5px; color: var(--ink-soft); margin-top: 10px; line-height: 1.55; }
+
+@media (max-width: 940px) {
+  .info-layout { grid-template-columns: 1fr; }
+  .info-rail { position: static; }
+  .cv-block { grid-template-columns: 1fr; gap: 6px; }
+  .cap-matrix { grid-template-columns: 1fr; }
+}
+
+/* =========================================================================
+   FOOTER COLOPHON
+   ========================================================================= */
+footer {
+  position: relative; z-index: 2; background: var(--ink); color: var(--bg);
+  padding: clamp(58px, 8vw, 108px) 0 32px;
+}
+footer .mono { color: rgba(244, 240, 232, .5); }
+.foot-top {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;
+  padding-bottom: clamp(32px, 5vw, 56px);
+}
+.foot-mail {
+  display: inline-block; font-family: var(--serif); font-weight: 300;
+  font-size: clamp(1.55rem, 4.3vw, 3.85rem); line-height: 1.08; margin-top: 12px;
+  border-bottom: 1px solid rgba(244, 240, 232, .28); padding-bottom: 4px;
+  transition: border-color .35s, color .35s;
+}
+.foot-mail:hover { border-color: var(--bg); color: #fff; }
+.foot-copy {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
+  border: 1px solid rgba(244, 240, 232, .3); color: var(--bg); padding: 11px 18px;
+  transition: background .3s, color .3s, border-color .3s;
+}
+.foot-copy:hover { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+
+.foot-grid {
+  display: grid; grid-template-columns: 1.1fr 1fr 1fr auto; gap: 24px;
+  border-top: 1px solid rgba(244, 240, 232, .16); padding-top: 24px; font-size: 13.5px;
+}
+.foot-grid a { color: rgba(244, 240, 232, .85); transition: color .25s; }
+.foot-grid a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 820px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .foot-grid { grid-template-columns: 1fr; } }
+
+/* =========================================================================
+   ARCHIVAL LIGHT TABLE + 2× LOUPE ZOOM
+   ========================================================================= */
+#lb {
+  position: fixed; inset: 0; z-index: 200; background: #11100E; color: var(--bg);
+  display: none; grid-template-rows: auto 1fr auto;
+}
+#lb.on { display: grid; }
+.lb-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 14px var(--pad); border-bottom: 1px solid rgba(244, 240, 232, .14);
+}
+.lb-controls { display: flex; align-items: center; gap: 10px; }
+.lb-btn {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--bg); border: 1px solid rgba(244, 240, 232, .26); padding: 7px 12px;
+  transition: background .2s, color .2s;
+}
+.lb-btn:hover, .lb-btn.active { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+
+.lb-stage {
+  position: relative; overflow: hidden; display: grid; place-items: center;
+  padding: 20px var(--pad); user-select: none;
+}
+.lb-frame {
+  position: relative; max-width: 92vw; max-height: 76vh; overflow: hidden;
+  border: 1px solid rgba(244, 240, 232, .16); background: #fff;
+}
+#lbimg {
+  display: block; max-width: 92vw; max-height: 76vh; object-fit: contain;
+  cursor: zoom-in; transition: transform .32s var(--ease); transform-origin: 50% 50%;
+}
+#lb.zoomed #lbimg { cursor: zoom-out; transform: scale(2.15); transition: transform .12s ease-out; }
+
+.lb-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 14px var(--pad); border-top: 1px solid rgba(244, 240, 232, .14);
+}
+.lb-foot .mono { color: rgba(244, 240, 232, .55); }
+#lbcap { font-size: 13.5px; color: rgba(244, 240, 232, .85); }
+
+/* =========================================================================
+   TACTILE PAPER-CURTAIN REVEALS
+   ========================================================================= */
+.reveal {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .8s var(--ease), transform .85s var(--ease);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+.plate-reveal .fig-wrap img, .plate-reveal .card-frame img {
+  clip-path: inset(0 0 100% 0); transform: scale(1.05);
+  transition: clip-path 1.05s var(--ease), transform 1.2s var(--ease);
+}
+.plate-reveal.in .fig-wrap img, .plate-reveal.in .card-frame img {
+  clip-path: inset(0 0 0 0); transform: scale(1);
+}
+.plate-reveal.in:hover .fig-wrap img, .plate-reveal.in:hover .card-frame img {
+  transform: scale(1.028); transition: transform .9s var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .reveal, .hero-title .ln > span { opacity: 1 !important; transform: none !important; }
+  .hero-plate-frame img, .plate-reveal .fig-wrap img, .plate-reveal .card-frame img { clip-path: none !important; transform: none !important; }
+}
+</style>
 </head>
 <body>
-  <main class="card">
-    <div class="accent-bar"></div>
-    <p class="message">
-      Hi <span class="name">Elle</span>, I’d be happy to help you build a portfolio page on this domain if you want
-      <br />
-      <span class="signature">— Jawad</span>
-    </p>
-  </main>
+<div class="paper-grain" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to archive</a>
+
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+<header class="nav" id="nav">
+  <div class="nav-left">
+    <a class="brand" href="#/">Egshiglen <em>Elle</em> Otgonbayar</a>
+    <span class="mono nyc-clock" aria-label="New York studio time"><i></i><span id="nyc-time">NYC --:--</span></span>
+  </div>
+  <nav class="nav-links" aria-label="Primary navigation">
+    <button data-jump="home" data-nav="home">Home</button>
+    <button data-jump="technical" data-nav="technical">Technical</button>
+    <button data-jump="about" data-nav="about">About</button>
+    <button data-scroll="contact" data-nav="contact">Contact</button>
+  </nav>
+  <div class="nav-right">
+    <a class="nav-resume" href="assets/Elle-Otgonbayar-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+    <button class="menu-btn" id="menu-open" aria-expanded="false" aria-controls="drawer">Index</button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-top">
+    <span class="mono">Navigation — Vol. 01</span>
+    <button class="mono" id="menu-close" style="color:var(--bg)">Close ✕</button>
+  </div>
+  <nav class="drawer-nav" aria-label="Mobile navigation">
+    <button data-jump="home" data-nav="home" data-close>Home <span class="mono">04 Works</span></button>
+    <button data-jump="technical" data-nav="technical" data-close>Technical <span class="mono">POM · BOM</span></button>
+    <button data-jump="about" data-nav="about" data-close>About <span class="mono">Statement</span></button>
+    <a href="assets/Elle-Otgonbayar-Resume.pdf" target="_blank" rel="noopener" data-close>Résumé PDF <span class="mono">↗</span></a>
+    <button data-scroll="contact" data-nav="contact" data-close>Contact <span class="mono">Direct</span></button>
+  </nav>
+  <div class="drawer-foot">
+    <span class="mono">New York, NY</span>
+    <span class="mono">egshiglenotgonbayarr@gmail.com</span>
+  </div>
+</div>
+
+<main id="main"></main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <span class="mono">Direct Correspondence — New York, NY</span>
+        <a class="foot-mail" href="mailto:egshiglenotgonbayarr@gmail.com?subject=Opportunity%20%E2%80%94%20Elle%20Otgonbayar">egshiglenotgonbayarr@gmail.com</a>
+      </div>
+      <button class="foot-copy" id="foot-copy" data-copy="egshiglenotgonbayarr@gmail.com">Copy Email</button>
+    </div>
+    <div class="foot-grid">
+      <div>
+        <span class="mono">Practice</span><br>
+        Fashion Design · Technical Design · Product Development
+      </div>
+      <div>
+        <span class="mono">Direct</span><br>
+        <a href="tel:+12019204585">(201) 920-4585</a><br>
+        <a href="https://www.egshiglenotgonbayar.com" target="_blank" rel="noopener">egshiglenotgonbayar.com</a>
+      </div>
+      <div>
+        <span class="mono">Documents</span><br>
+        <a href="assets/Elle-Otgonbayar-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) ↗</a><br>
+        <a href="https://www.linkedin.com/in/egshiglen-otgonbayar" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <div>
+        <span class="mono">Colophon</span><br>
+        © <span id="yr"></span> Egshiglen Otgonbayar
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="peek" aria-hidden="true">
+  <div class="peek-frame"><img alt=""></div>
+  <div class="peek-bar"><span class="mono" id="peek-code">01</span><span class="mono" id="peek-season">SS26</span></div>
+</div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Archival plate viewer">
+  <div class="lb-bar">
+    <span class="mono" id="lbcount">PL. 01 / 01</span>
+    <div class="lb-controls">
+      <button class="lb-btn" id="lbz" title="Toggle 2x Loupe Zoom (Z)">Loupe 2×</button>
+      <button class="lb-btn" id="lbp" title="Previous (Left Arrow)">← Prev</button>
+      <button class="lb-btn" id="lbn" title="Next (Right Arrow)">Next →</button>
+      <button class="lb-btn" id="lbx" title="Close (Esc)">Close ✕</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbstage">
+    <div class="lb-frame"><img id="lbimg" alt=""></div>
+  </div>
+  <div class="lb-foot">
+    <span id="lbcap"></span>
+    <span class="mono" id="lbhint">Click image or press Z for 2× Loupe inspection</span>
+  </div>
+</div>
+
+<noscript>
+  <div class="wrap" style="padding:110px 0">
+    <h1>Egshiglen (Elle) Otgonbayar</h1>
+    <p>Fashion & Technical Designer in New York. Enable JavaScript to view the full archive, or contact <a href="mailto:egshiglenotgonbayarr@gmail.com">egshiglenotgonbayarr@gmail.com</a>.</p>
+  </div>
+</noscript>
+
+<script>
+/* =========================================================================
+   1. ARCHIVE CONTENT — EDIT DATA HERE
+   ========================================================================= */
+const IMG = "assets/img/";
+
+const ME = {
+  email: "egshiglenotgonbayarr@gmail.com",
+  phone: "(201) 920-4585",
+  lede: "Fashion designer and assistant technical designer in New York. Garments developed on the form through structured draping, then engineered into factory-ready tech packs, POM specifications, and bills of materials.",
+  statementA: "From draped muslin",
+  statementB: "to factory spec.",
+  about: [
+    "Born in Mongolia and trained at the Fashion Institute of Technology in New York, I work across both halves of garment development: conceptual studio research on the dress form and the technical precision required to take a silhouette into production.",
+    "At In Mocean Group LLC, I author seasonal swimwear tech packs, evaluate fit samples, and maintain PLM records across overseas vendor lines. Previously at JS Group, I supported women's eveningwear from draping studies and Illustrator CAD flats through factory sample resolution.",
+    "Currently open to full-time roles in fashion design, technical design, and product development in New York."
+  ],
+  experience: [
+    {
+      y: "Jun 2026 — Present",
+      h: "Assistant Technical Designer, Swimwear",
+      co: "In Mocean Group LLC · New York, NY",
+      li: [
+        "Author and update factory-ready tech packs, measurement charts (POM), and garment specifications across seasonal swimwear collections.",
+        "Measure and evaluate fit samples, support recurring fit sessions, and issue actionable fit comments to resolve construction issues prior to production.",
+        "Coordinate with design, production, and overseas vendors to clarify construction details and align technical execution across concurrent styles.",
+        "Organize and maintain centralized product records and technical documentation in PLM systems."
+      ]
+    },
+    {
+      y: "Jan — May 2026",
+      h: "Fashion Design Intern, Women's Eveningwear",
+      co: "JS Group · New York, NY",
+      li: [
+        "Translated seasonal design direction into structured draping studies, Adobe Illustrator CAD flats, and technical design documentation.",
+        "Built technical packages and spec sheets in PLM and coordinated directly with factories to resolve sample development issues.",
+        "Conducted market trend research, tracked production sample milestones, and aligned cross-functional studio deliverables."
+      ]
+    }
+  ],
+  education: {
+    y: "May 2026",
+    h: "Associate in Applied Science (AAS), Fashion Design",
+    co: "Fashion Institute of Technology (FIT), SUNY · New York, NY",
+    li: [
+      "GPA 3.87 · Dean's List across all semesters.",
+      "Coursework: Apparel Design Studio — Patternmaking · Design Studio III: Structured Draping · Digital Design: Flats & Floats · Visual Design Concepts III."
+    ]
+  },
+  capabilities: [
+    ["Technical Design", "Tech packs, full technical packages, measurement charts (POM), garment specifications, spec sheets, fit sample evaluation, fit comments, construction callouts, BOM, color and fabric standards, sample tracking."],
+    ["Software & Systems", "PLM systems, Adobe Illustrator (CAD flats & floats), Adobe Photoshop, Adobe Acrobat, Microsoft Excel, Word, PowerPoint, Outlook."],
+    ["Studio & Pattern", "Structured draping, flat patternmaking, sample sewing, garment construction, fashion illustration, trend research, mood/color/fabric standards, printmaking."],
+    ["Languages", "English (fluent) · Mongolian (fluent)."]
+  ]
+};
+
+/* Interactive Technical Dossier Specimens (Home Page) */
+const SPECIMENS = [
+  {
+    n: "01", label: "Front & Back CAD Flats", code: "SPEC-FLATS / FW27",
+    src: "petals-06.jpg", cap: "Denim wide-leg bottom — front and back Illustrator CAD flats with topstitching and hardware callouts",
+    style: "Wide-Leg Denim Bottom — Petals of the Past",
+    scope: "Proportion-true front/back vector flats, seam lines, topstitch gauge, bar-tack and pocket placement",
+    tools: "Adobe Illustrator · PLM"
+  },
+  {
+    n: "02", label: "Construction Callouts", code: "SPEC-CONST / FW27",
+    src: "petals-07.jpg", cap: "Internal panel construction — front panel, back panel, yoke, and pocket-bag assembly detail",
+    style: "Panel, Yoke & Pocket-Bag Assembly",
+    scope: "Internal facing geometry, pocket-bag fabrication, seam allowances, and reinforcement callouts",
+    tools: "Adobe Illustrator · Garment Construction"
+  },
+  {
+    n: "03", label: "Point-of-Measure Spec", code: "SPEC-POM / FW27",
+    src: "petals-12.jpg", cap: "Full point-of-measure (POM) specification sheet covering waist, hip, rise, thigh, knee, leg opening, and zipper",
+    style: "Graded Measurement & Tolerance Table",
+    scope: "Waist, high/low hip, thigh, knee, leg opening, inseam/outseam lengths, zipper fly, and hem depth",
+    tools: "Excel · PLM Spec Module"
+  },
+  {
+    n: "04", label: "Bill of Materials", code: "SPEC-BOM / FW27",
+    src: "petals-10.jpg", cap: "Bill of materials — denim shell, cotton pocketing, topstitch thread, zipper, and metal tack button",
+    style: "Complete Shell, Trim & Thread BOM",
+    scope: "Fabrication breakdown, trim components, colorway assignments, and factory sourcing placement",
+    tools: "PLM · Color & Fabric Standards"
+  },
+  {
+    n: "05", label: "Embroidery Placement", code: "SPEC-ART / FW27",
+    src: "petals-09.jpg", cap: "Embroidery artwork specification — 7 in × 18 in engineered placement along left leg panel",
+    style: "Engineered Left-Leg Botanical Embroidery",
+    scope: "Exact 7\" × 18\" scale dimensions, seam clearance distance, and color thread callouts",
+    tools: "Adobe Illustrator · Photoshop"
+  }
+];
+
+/* Four Archive Collections — Exact File Paths Preserved */
+const PROJECTS = [
+  {
+    slug: "harmonic-threads", n: "01", title: "Harmonic Threads", accent: "#2D2C31",
+    sub: "AAS Fashion Design Capstone Collection", season: "Spring 2026", shortSeason: "SS26",
+    date: "03.20.2026 · New York", cat: "Womenswear · Structured Draping",
+    role: "Concept, design, structured draping, construction",
+    tools: "Structured draping, fabric manipulation, iterative fittings, sample sewing",
+    deliv: "Concept · fabric manipulation · fittings · finished garments · editorial",
+    cover: "capstone-cover.jpg", thumb: "capstone-01.jpg", homeRatio: "4/5",
+    intro: "A capstone study in the physical gap between presence and absence — emotional drift and quiet detachment translated into suspended sheer volume, surface embellishment, and grounded tailoring.",
+    blocks: [
+      ["text", "01 — Concept", "Sheer outer layers extend beyond the silhouette so the garment claims more air than it touches. Hand-concentrated embellishment anchors the shoulder and chest, while striped tailored trousers weight the stance beneath drifting sleeve panels.\nEvery extension was patterned on the form so volume reads as architectural rather than accidental."],
+      ["full", "capstone-01.jpg", "Look 01 — embellished sheer bodice, striped tailored trouser, extended sleeve panels"],
+      ["spread75", ["capstone-02.jpg", "Suspended volume held off the body"], ["capstone-03.jpg", "Sheer extension from sleeve and hem"]],
+      ["quote", "The space a garment holds when it stops clinging to the body.", "Capstone study note — FIT, 2026"],
+      ["inset", "capstone-04.jpg", "Look 01, alternate — movement and sheer drape study"],
+      ["text", "02 — Material & Construction", "Developed through structured draping and surface manipulation across multiple live fittings. Sheer yardage is stabilized at structural seams to preserve floating contours; surface contrast comes from tonal striping and concentrated beadwork."],
+      ["steps", ["Research & silhouette thesis", "Proportion studies", "Structured draping", "Fabric manipulation", "Iterative fittings", "Final sample construction", "Lookbook editorial"]]
+    ]
+  },
+  {
+    slug: "petals-of-the-past", n: "02", title: "Petals of the Past", accent: "#6E2420",
+    sub: "Fall 2027 Womenswear Collection & Complete Denim Technical Package", season: "Fall 2027", shortSeason: "FW27",
+    date: "2026 · New York", cat: "Womenswear RTW · Denim Tech Pack",
+    role: "Concept, collection design, full technical development",
+    tools: "Adobe Illustrator, Photoshop, PLM, Microsoft Excel",
+    deliv: "Lineup · color & fabric standards · CAD flats · construction detail · BOM · PLM colorways · POM spec",
+    cover: "petals-cover.jpg", thumb: "petals-06.jpg", homeRatio: "3/4",
+    intro: "Built from inherited domestic artifacts — a woven Persian rug, pressed botanicals, lacquered timber. The hero wide-leg denim piece is engineered as an end-to-end production package: CAD flats, construction callouts, 7\" × 18\" embroidery placement, BOM, PLM colorways, and a full POM specification sheet.",
+    blocks: [
+      ["full", "petals-01.jpg", "Concept board — Persian rug geometry, pressed botanicals, inherited interiors"],
+      ["spread57", ["petals-02.jpg", "Color architecture extracted from woven dye tones"], ["petals-03.jpg", "Collection lineup — coats, structured tops, denim, skirts, off-shoulder silhouettes"]],
+      ["palette", "Color Standards — Fall 2027", [
+        ["Garnet", "#7B2D26", "EO-01"], ["Sage", "#8A9A7B", "EO-02"],
+        ["Cinnamon", "#A65E2E", "EO-03"], ["Midnight", "#1C2233", "EO-04"],
+        ["Milky", "#F3EDE3", "EO-05"], ["Slate", "#6E7378", "EO-06"],
+        ["Memory", "#C9B7A4", "EO-07"], ["Sand", "#D9C7A9", "EO-08"]
+      ]],
+      ["duo", ["petals-04.jpg", "Fabric standards I — denim, silk charmeuse, cotton linen"], ["petals-05.jpg", "Fabric standards II — cotton gauze, rib knit, cashmere"]],
+      ["text", "Production Technical Package", "The wide-leg denim bottom bridges studio design and factory execution. Front and back Illustrator CAD flats are paired with internal panel and pocket-bag schematics, an exact 7\" × 18\" left-leg embroidery spec, a full bill of materials, seasonal PLM colorways, and a comprehensive point-of-measure chart."],
+      ["full", "petals-06.jpg", "Denim wide-leg bottom — front & back Illustrator CAD flats", "doc"],
+      ["duo", ["petals-07.jpg", "Construction schematic — front panel, back panel, pocket bag", "doc"], ["petals-08.jpg", "Back yoke, patch pockets, denim & pocketing callouts", "doc"]],
+      ["full", "petals-09.jpg", "Embroidery artwork — 7 in × 18 in engineered placement, left leg", "doc"],
+      ["specs", "Technical Specification Summary", [
+        ["Style", "Wide-Leg Denim Bottom"],
+        ["Shell & Pocketing", "Heavyweight woven denim · cotton twill pocketing"],
+        ["Embellishment", "Engineered embroidery, 7\" × 18\" placement, left leg panel"],
+        ["PLM Colorways", "EO-Memory · EO-Cinnamon"],
+        ["Points of Measure", "Waist, high/low hip, thigh, knee, leg opening, inseam/outseam, zipper fly, hem"],
+        ["Package Scope", "CAD flats · construction callouts · embroidery spec · BOM · colorways · POM chart"]
+      ]],
+      ["duo", ["petals-10.jpg", "Bill of materials — shell, pocketing, topstitch thread, metal tack button", "doc"], ["petals-11.jpg", "Seasonal colorways with PLM style & color reference numbers", "doc"]],
+      ["full", "petals-12.jpg", "Point-of-measure (POM) specification sheet", "doc"],
+      ["steps", ["Archival research", "Color standards", "Fabric standards", "Collection lineup", "CAD flats", "Construction schematics", "Embroidery & BOM", "POM specification"]]
+    ]
+  },
+  {
+    slug: "xenoflora", n: "03", title: "Xenoflora", accent: "#433878",
+    sub: "Spring/Summer 2027 Sportswear Collection", season: "Spring/Summer 2027", shortSeason: "SS27",
+    date: "2026 · New York", cat: "Sportswear · Womenswear",
+    role: "Concept, botanical symbolism, illustration, development",
+    tools: "Adobe Illustrator, Photoshop, watercolor, hand illustration",
+    deliv: "Concept & symbolism · mood · muse · fabric standards · development · lineup · CAD flats",
+    cover: "xenoflora-cover.jpg", thumb: "xenoflora-01.jpg", homeRatio: "4/5",
+    intro: "Speculative flora that do not yet exist — unfamiliar botanical anatomy carrying recognizable human sentiment. Pleating, controlled ruffles, and translucent organza translate botanical structure into contemporary sportswear.",
+    blocks: [
+      ["full", "xenoflora-01.jpg", "Collection key art — Spring/Summer 2027"],
+      ["spread75", ["xenoflora-02.jpg", "Mood study — iris petals, marbled paper, nacre"], ["xenoflora-03.jpg", "Concept — speculative botanical form"]],
+      ["text", "Symbolic Structure", "Each look originates from a botanical attribute: vitality, devotion, protection, adaptation, joy. Rather than literal floral prints, those traits govern garment mechanics — protection becomes rigid architectural pleating; adaptation becomes translucent, mobile layering."],
+      ["full", "xenoflora-04.jpg", "Symbolism matrix — vitality, beauty, devotion, protection, adaptation, joy"],
+      ["inset", "xenoflora-05.jpg", "Collection muse study"],
+      ["full", "xenoflora-06.jpg", "Fabric standards — silk-wool blend, chiffon, crepe satin, liquid organza, silk shantung, taffeta, pebbled organza"],
+      ["spread57", ["xenoflora-07.jpg", "Form development — knife pleats, ruffle volume, sheer depth"], ["xenoflora-08.jpg", "Initial sketch lineup"]],
+      ["trio", ["xenoflora-09.jpg", "Illustrated Lineup I"], ["xenoflora-10.jpg", "Illustrated Lineup II"], ["xenoflora-11.jpg", "Illustrated Lineup III"]],
+      ["full", "xenoflora-12.jpg", "Technical CAD flats — blouses, structured jacket, pleated skirts, back closures", "doc"],
+      ["quote", "Protection becomes structure. Adaptation becomes movement.", "Xenoflora — SS27 Design Notes"]
+    ]
+  },
+  {
+    slug: "metamorphosis", n: "04", title: "Metamorphosis", accent: "#324E48",
+    sub: "Fall/Winter Research-Led Womenswear", season: "Fall/Winter", shortSeason: "FW25",
+    date: "2025 · New York", cat: "Womenswear · Historical Research",
+    role: "Historical research, collage, illustration, color & fabric",
+    tools: "Analog collage, hand illustration, Adobe Illustrator, Photoshop",
+    deliv: "Historical archive research · mood · color & swatch calibration · sketches · lineup",
+    cover: "metamorphosis-cover.jpg", thumb: "metamorphosis-01.jpg", homeRatio: "16/11",
+    intro: "An inquiry into Elsa Schiaparelli's dialogues with Salvador Dalí — treating surrealist displacement not as surface whimsy, but as a structural tool for silhouette distortion, trompe-l'œil placement, and scale reversal.",
+    blocks: [
+      ["full", "metamorphosis-01.jpg", "Concept collage — entomology, proportion shift, structural distortion"],
+      ["spread75", ["metamorphosis-02.jpg", "Archival research — Schiaparelli & Dalí"], ["metamorphosis-03.jpg", "Mood — choreography, acoustics, printed ephemera"]],
+      ["text", "Method", "Schiaparelli treated the dressed body as a site for visual misdirection: footwear inverted into millinery, anatomy cast across tailoring. Examining her collaboration with Dalí reframed research away from literal reference and toward making familiar garment codes strange again."],
+      ["inset", "metamorphosis-04.jpg", "Studio process — handwritten research notes, insect anatomy, initial proportion studies"],
+      ["duo", ["metamorphosis-05.jpg", "Color calibration and textile swatches"], ["metamorphosis-06.jpg", "Silhouette development sketches"]],
+      ["full", "metamorphosis-07.jpg", "Final lineup — sculpted wide-brim silhouettes"],
+      ["inset", "metamorphosis-08.jpg", "Final editorial illustration"]
+    ]
+  }
+];
+
+/* =========================================================================
+   2. ENGINE — ROUTER, SPECIMEN STAGE, ARCHIVAL LIGHT TABLE & LOUPE
+   ========================================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let archiveView = "spread"; // "spread" | "index"
+let activeSpec = 0;
+let plateCounter = 0;
+
+/* Bespoke Archival Placeholder SVG when local images are pending */
+function archivalPlate(label, sub, file, accent, w = 1400, h = 1750) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+<rect width="100%" height="100%" fill="#EFEAE1"/>
+<rect x="34" y="34" width="${w - 68}" height="${h - 68}" fill="none" stroke="${accent}" stroke-opacity=".28" stroke-width="1.5"/>
+<line x1="34" y1="112" x2="${w - 34}" y2="112" stroke="${accent}" stroke-opacity=".16" stroke-width="1"/>
+<line x1="34" y1="${h - 112}" x2="${w - 34}" y2="${h - 112}" stroke="${accent}" stroke-opacity=".16" stroke-width="1"/>
+<text x="64" y="82" font-family="monospace" font-size="22" letter-spacing="4" fill="#706A60">ARCHIVAL PLATE</text>
+<text x="${w - 64}" y="82" text-anchor="end" font-family="monospace" font-size="22" letter-spacing="3" fill="${accent}">NEW YORK</text>
+<text x="50%" y="48%" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="${Math.round(w * .058)}" fill="#12110F">${esc(label)}</text>
+<text x="50%" y="54%" text-anchor="middle" font-family="monospace" font-size="21" letter-spacing="4" fill="#706A60">${esc(sub)}</text>
+<text x="50%" y="${h - 64}" text-anchor="middle" font-family="monospace" font-size="20" letter-spacing="3" fill="#8C857A">PLACE FILE AT: ${esc(file)}</text>
+</svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+document.addEventListener("error", e => {
+  const t = e.target;
+  if (t && t.tagName === "IMG" && !t.dataset.fb) {
+    t.dataset.fb = "1";
+    const srcPath = t.getAttribute("src") || "assets/img/";
+    t.src = archivalPlate(
+      t.dataset.label || "Elle Otgonbayar",
+      (t.dataset.sub || "COLLECTION PLATE").slice(0, 38).toUpperCase(),
+      srcPath,
+      t.dataset.accent || "#6E2420"
+    );
+  }
+}, true);
+
+function fig(o) {
+  plateCounter += 1;
+  const pl = "PL. " + String(plateCounter).padStart(2, "0");
+  const cls = (o.fit === "doc" ? "fig doc" : "fig") + " plate-reveal reveal" + (o.cls ? " " + o.cls : "");
+  return `<figure class="${cls}" data-zoom style="--ratio:${o.ratio || "4/5"}">
+    <div class="fig-wrap">
+      <img src="${IMG + o.src}" alt="${esc(o.cap || o.label || "")}"
+           data-label="${esc(o.label || "Elle Otgonbayar")}"
+           data-sub="${esc(o.cap || pl)}"
+           data-accent="${o.accent || "#6E2420"}"
+           data-pl="${pl}"
+           loading="lazy" decoding="async">
+    </div>
+    ${o.cap ? `<figcaption><span class="cap-text">${esc(o.cap)}</span><span class="mono">${pl}</span></figcaption>` : ""}
+  </figure>`;
+}
+
+function renderBlock(b, p) {
+  const k = b[0], A = p.accent, L = p.title;
+  if (k === "text") {
+    return `<div class="reveal">
+      <div class="blk-head"><span class="mono">${esc(b[1])}</span><span class="mono">${esc(p.shortSeason)}</span></div>
+      <div class="prose">${b[2].split("\n").map(x => `<p>${esc(x)}</p>`).join("")}</div>
+    </div>`;
+  }
+  if (k === "full") {
+    return fig({ src: b[1], cap: b[2], fit: b[3], accent: A, label: L, ratio: b[3] === "doc" ? "4/3" : "16/10" });
+  }
+  if (k === "inset") {
+    return `<div class="inset-plate">${fig({ src: b[1], cap: b[2], fit: b[3], accent: A, label: L, ratio: "4/5" })}</div>`;
+  }
+  if (k === "spread75") {
+    return `<div class="spread-7-5">
+      ${fig({ src: b[1][0], cap: b[1][1], fit: b[1][2], accent: A, label: L, ratio: "4/5" })}
+      ${fig({ src: b[2][0], cap: b[2][1], fit: b[2][2], accent: A, label: L, ratio: "3/4" })}
+    </div>`;
+  }
+  if (k === "spread57") {
+    return `<div class="spread-5-7">
+      ${fig({ src: b[1][0], cap: b[1][1], fit: b[1][2], accent: A, label: L, ratio: "3/4" })}
+      ${fig({ src: b[2][0], cap: b[2][1], fit: b[2][2], accent: A, label: L, ratio: "4/5" })}
+    </div>`;
+  }
+  if (k === "duo") {
+    return `<div class="duo-even">
+      ${fig({ src: b[1][0], cap: b[1][1], fit: b[1][2], accent: A, label: L, ratio: b[1][2] === "doc" ? "3/4" : "4/5" })}
+      ${fig({ src: b[2][0], cap: b[2][1], fit: b[2][2], accent: A, label: L, ratio: b[2][2] === "doc" ? "3/4" : "4/5" })}
+    </div>`;
+  }
+  if (k === "trio") {
+    return `<div class="trio-stagger">
+      ${b.slice(1).map(i => fig({ src: i[0], cap: i[1], accent: A, label: L, ratio: "3/4" })).join("")}
+    </div>`;
+  }
+  if (k === "quote") {
+    return `<blockquote class="pull-quote reveal"><p>“${esc(b[1])}”</p><span class="mono">${esc(b[2])}</span></blockquote>`;
+  }
+  if (k === "specs") {
+    return `<div class="reveal">
+      <div class="blk-head"><span class="mono">${esc(b[1])}</span><span class="mono">Production Spec</span></div>
+      <table class="spec-table">${b[2].map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("")}</table>
+    </div>`;
+  }
+  if (k === "palette") {
+    return `<div class="reveal">
+      <div class="blk-head"><span class="mono">${esc(b[1])}</span><span class="mono">${b[2].length} Standards</span></div>
+      <div class="swatches">${b[2].map(c => `
+        <div class="swatch">
+          <i style="background:${c[1]}"></i>
+          <span class="swatch-name">${esc(c[0])}</span>
+          <div class="swatch-meta"><span>${esc(c[2] || "")}</span><span>${c[1].toUpperCase()}</span></div>
+        </div>`).join("")}
+      </div>
+    </div>`;
+  }
+  if (k === "steps") {
+    return `<div class="reveal">
+      <div class="blk-head"><span class="mono">Studio Workflow</span><span class="mono">${b[1].length} Stages</span></div>
+      <ol class="steps">${b[1].map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+    </div>`;
+  }
+  return "";
+}
+
+/* ---------- HOME VIEW ---------- */
+function renderArchiveContent() {
+  if (archiveView === "index") {
+    return `<div class="index-list">
+      <div class="index-head">
+        <span class="mono">No.</span>
+        <span class="mono">Collection</span>
+        <span class="mono">Discipline</span>
+        <span class="mono">Season</span>
+        <span></span>
+      </div>
+      ${PROJECTS.map(p => `
+        <a class="idx-row reveal" href="#/work/${p.slug}" style="--ra:${p.accent}"
+           data-thumb="${IMG + p.thumb}" data-accent="${p.accent}" data-label="${esc(p.title)}"
+           data-code="${p.n}" data-season="${esc(p.shortSeason)}">
+          <span class="mono">${p.n}</span>
+          <h3>${esc(p.title)}</h3>
+          <span class="idx-cat" style="font-size:13.5px;color:var(--muted)">${esc(p.cat)}</span>
+          <span class="mono idx-season">${esc(p.season)}</span>
+          <span class="arw">→</span>
+        </a>`).join("")}
+    </div>`;
+  }
+  return `<div class="spread-grid">
+    ${PROJECTS.map((p, idx) => `
+      <a class="card plate-reveal reveal" data-i="${idx}" href="#/work/${p.slug}" style="--ca:${p.accent}">
+        <div class="card-frame" style="--ratio:${p.homeRatio || "4/5"}">
+          <img src="${IMG + p.thumb}" alt="${esc(p.title)}"
+               data-label="${esc(p.title)}" data-sub="${esc(p.season)}" data-accent="${p.accent}"
+               loading="lazy" decoding="async">
+          <span class="card-tag">${p.n} · ${esc(p.shortSeason)}</span>
+        </div>
+        <div class="card-meta">
+          <div>
+            <div class="card-title">${esc(p.title)}</div>
+            <div class="card-sub">${esc(p.sub)}</div>
+          </div>
+          <span class="mono">${esc(p.cat.split("·")[0].trim())}</span>
+        </div>
+      </a>`).join("")}
+  </div>`;
+}
+
+function renderSpecimenStage() {
+  const s = SPECIMENS[activeSpec];
+  return `
+    <div class="drafting-stage">
+      <div class="drafting-img-wrap" data-spec-zoom>
+        <img id="spec-img" src="${IMG + s.src}" alt="${esc(s.cap)}"
+             data-label="Petals of the Past" data-sub="${esc(s.label)}" data-accent="#6E2420" data-pl="${s.code}">
+      </div>
+      <div class="drafting-foot">
+        <span class="mono">${esc(s.code)} — ${esc(s.label)}</span>
+        <span class="mono">Click Plate for 2× Loupe ↗</span>
+      </div>
+    </div>`;
+}
+
+function renderSpecimenMeta() {
+  const s = SPECIMENS[activeSpec];
+  return `<dl class="spec-kv">
+    <dt>Document</dt><dd>${esc(s.style)}</dd>
+    <dt>Scope</dt><dd>${esc(s.scope)}</dd>
+    <dt>Systems</dt><dd>${esc(s.tools)}</dd>
+  </dl>`;
+}
+
+function homeView() {
+  return `
+  <section class="hero wrap" id="home">
+    <div class="hero-folio">
+      <span class="mono">Portfolio Archive — Issue 01</span>
+      <span class="mono">FIT AAS Fashion Design ’26 · New York</span>
+      <span class="mono">Womenswear · Swimwear · Denim</span>
+    </div>
+
+    <div class="hero-stage">
+      <div class="hero-left">
+        <div>
+          <h1 class="hero-title">
+            <span class="ln"><span style="--d:.04s">Elle</span></span>
+            <span class="ln"><span style="--d:.14s"><em>Otgonbayar</em></span></span>
+          </h1>
+        </div>
+
+        <div class="hero-sub">
+          <p class="hero-lede">${esc(ME.lede)}</p>
+          <div class="hero-actions">
+            <button class="action-btn" data-scroll="archive"><span>Selected Archive (04)</span></button>
+            <button class="action-link" data-scroll="technical">Technical Dossier ↓</button>
+          </div>
+        </div>
+
+        <dl class="hero-ledger">
+          <div>
+            <dt>Current Studio</dt>
+            <dd>In Mocean Group LLC<br><span class="mono">Asst. Technical Designer</span></dd>
+          </div>
+          <div>
+            <dt>Previous</dt>
+            <dd>JS Group Eveningwear<br><span class="mono">Fashion Design Intern</span></dd>
+          </div>
+          <div>
+            <dt>Training</dt>
+            <dd>FIT SUNY · 3.87 GPA<br><span class="mono">Dean’s List, All Terms</span></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-plate">
+          <div class="hero-plate-frame" data-zoom>
+            <img src="${IMG}hero.jpg" alt="Harmonic Threads — FIT AAS Capstone Collection, Spring 2026"
+                 data-label="Harmonic Threads" data-sub="CAPSTONE COLLECTION SS26" data-accent="#2D2C31" data-pl="PL. 00"
+                 fetchpriority="high" decoding="async">
+          </div>
+          <div class="hero-plate-cap">
+            <span class="mono">PL. 00 — Harmonic Threads, SS26</span>
+            <a class="mono" href="#/work/harmonic-threads" style="color:var(--ink)">View Study →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="archive">
+    <div class="sec-head">
+      <div>
+        <span class="mono">Selected Collections & Technical Packages</span>
+        <h2>Garment <em>Archive</em></h2>
+      </div>
+      <div class="view-toggle" role="tablist" aria-label="Archive layout mode">
+        <button role="tab" aria-selected="${archiveView === "spread"}" class="${archiveView === "spread" ? "on" : ""}" data-view="spread">Spread</button>
+        <button role="tab" aria-selected="${archiveView === "index"}" class="${archiveView === "index" ? "on" : ""}" data-view="index">Index</button>
+      </div>
+    </div>
+    <div id="archive-mount">${renderArchiveContent()}</div>
+  </section>
+
+  <section class="sec dossier-band" id="technical">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="mono">Production Documentation — Petals of the Past (FW27)</span>
+          <h2>Technical <em>Specs</em></h2>
+        </div>
+        <a class="action-link" href="#/work/petals-of-the-past">Open Full Package (12 Plates) →</a>
+      </div>
+
+      <div class="dossier-grid">
+        <div>
+          <div class="spec-tabs" role="tablist" aria-label="Technical specifications">
+            ${SPECIMENS.map((s, idx) => `
+              <button class="spec-tab ${idx === activeSpec ? "on" : ""}" role="tab" aria-selected="${idx === activeSpec}" data-spec="${idx}">
+                <span class="mono">${s.n}</span>
+                <span class="spec-tab-title">${esc(s.label)}</span>
+                <span class="mono">${esc(s.code.split(" ")[0])}</span>
+              </button>`).join("")}
+          </div>
+          <div class="spec-meta-box" id="spec-meta">${renderSpecimenMeta()}</div>
+        </div>
+
+        <div id="spec-stage">${renderSpecimenStage()}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="about">
+    <div class="statement-grid">
+      <h2 class="statement-quote reveal">${esc(ME.statementA)}<br><em>${esc(ME.statementB)}</em></h2>
+      <div class="reveal">
+        <div class="prose">
+          <p>${esc(ME.about[0])}</p>
+          <p>${esc(ME.about[1])}</p>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+          <a class="action-btn" href="#/info"><span>Read Full Dossier & CV</span></a>
+          <a class="action-link" href="assets/Elle-Otgonbayar-Resume.pdf" target="_blank" rel="noopener">Download Résumé PDF ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------- CASE STUDY VIEW ---------- */
+function projectView(p) {
+  plateCounter = 0;
+  const idx = PROJECTS.indexOf(p);
+  const nx = PROJECTS[(idx + 1) % PROJECTS.length];
+  document.documentElement.style.setProperty("--accent", p.accent);
+
+  return `<article>
+    <header class="case-head wrap">
+      <a class="back-link" href="#/">← Return to Archive</a>
+      <div class="case-title-row">
+        <div>
+          <span class="mono">Archive ${p.n} / 04 — ${esc(p.season)}</span>
+          <h1 style="margin-top:8px">${esc(p.title)}</h1>
+          <p class="case-sub">${esc(p.sub)}</p>
+        </div>
+        <span class="mono">${esc(p.date)}</span>
+      </div>
+    </header>
+
+    <div class="case-cover">
+      <img src="${IMG + p.cover}" alt="${esc(p.title)} cover"
+           data-label="${esc(p.title)}" data-sub="COLLECTION COVER" data-accent="${p.accent}"
+           fetchpriority="high" decoding="async">
+    </div>
+
+    <div class="wrap case-body">
+      <aside class="case-rail">
+        <dl>
+          <dt>Season</dt><dd>${esc(p.season)}</dd>
+          <dt>Discipline</dt><dd>${esc(p.cat)}</dd>
+          <dt>Role</dt><dd>${esc(p.role)}</dd>
+          <dt>Methods & Tools</dt><dd>${esc(p.tools)}</dd>
+          <dt>Deliverables</dt><dd>${esc(p.deliv)}</dd>
+          <dt>Location / Date</dt><dd>${esc(p.date)}</dd>
+        </dl>
+      </aside>
+
+      <div class="case-content">
+        <p class="case-intro reveal">${esc(p.intro)}</p>
+        ${p.blocks.map(b => renderBlock(b, p)).join("")}
+      </div>
+    </div>
+
+    <div class="wrap">
+      <a class="case-next" href="#/work/${nx.slug}">
+        <div>
+          <span class="mono">Next Collection — ${nx.n} / 04 · ${esc(nx.season)}</span>
+          <h2>${esc(nx.title)} →</h2>
+        </div>
+        <span class="mono">${esc(nx.cat)}</span>
+      </a>
+    </div>
+  </article>`;
+}
+
+/* ---------- DOSSIER / INFO VIEW ---------- */
+function infoView() {
+  plateCounter = 0;
+  return `<section class="sec-tight wrap">
+    <div class="sec-head">
+      <div>
+        <span class="mono">Curriculum Vitae & Studio Profile</span>
+        <h2>Egshiglen <em>(Elle)</em> Otgonbayar</h2>
+      </div>
+      <a class="action-btn" href="assets/Elle-Otgonbayar-Resume.pdf" target="_blank" rel="noopener"><span>Download Résumé PDF ↗</span></a>
+    </div>
+
+    <div class="info-layout">
+      <aside class="info-rail">
+        ${fig({ src: "portrait.jpg", cap: "New York, 2026", accent: "#6E2420", label: "Elle Otgonbayar", ratio: "4/5" })}
+        <div class="direct-card">
+          <div class="direct-row">
+            <span class="mono">Email</span>
+            <button class="copy-btn" data-copy="${ME.email}">Copy</button>
+          </div>
+          <div class="direct-row">
+            <span class="mono">Phone</span>
+            <a href="tel:+12019204585">${ME.phone}</a>
+          </div>
+          <div class="direct-row">
+            <span class="mono">Base</span>
+            <span>New York, NY</span>
+          </div>
+          <div class="direct-row">
+            <span class="mono">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/egshiglen-otgonbayar" target="_blank" rel="noopener">Profile ↗</a>
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <div class="prose reveal" style="margin-bottom:46px">
+          ${ME.about.map(p => `<p>${esc(p)}</p>`).join("")}
+        </div>
+
+        <div class="blk-head reveal"><span class="mono">Professional Experience</span><span class="mono">New York</span></div>
+        ${ME.experience.map(e => `
+          <div class="cv-block reveal">
+            <span class="mono">${esc(e.y)}</span>
+            <div>
+              <h4>${esc(e.h)}</h4>
+              <div class="cv-co">${esc(e.co)}</div>
+              <ul>${e.li.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+            </div>
+          </div>`).join("")}
+
+        <div class="blk-head reveal" style="margin-top:42px"><span class="mono">Education</span><span class="mono">FIT · SUNY</span></div>
+        <div class="cv-block reveal">
+          <span class="mono">${esc(ME.education.y)}</span>
+          <div>
+            <h4>${esc(ME.education.h)}</h4>
+            <div class="cv-co">${esc(ME.education.co)}</div>
+            <ul>${ME.education.li.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+          </div>
+        </div>
+
+        <div class="blk-head reveal" style="margin-top:42px"><span class="mono">Technical & Studio Capabilities</span><span class="mono">04 Pillars</span></div>
+        <div class="cap-matrix reveal">
+          ${ME.capabilities.map((c, i) => `
+            <div class="cap-cell">
+              <span class="mono">0${i + 1} — ${esc(c[0])}</span>
+              <p>${esc(c[1])}</p>
+            </div>`).join("")}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------- ROUTER WITH PAPER-VEIL TRANSITION ---------- */
+const main = $("#main");
+let firstPaint = true;
+
+function mountRoute(scrollTarget = null) {
+  const hash = location.hash.replace(/^#\/?/, "");
+  const seg = hash.split("/").filter(Boolean);
+
+  document.documentElement.style.setProperty("--accent", "#6E2420");
+  let html, title, activeNav = "home";
+
+  if (seg[0] === "info") {
+    html = infoView();
+    title = "Dossier — Elle Otgonbayar";
+    activeNav = "about";
+  } else if (seg[0] === "work") {
+    const p = PROJECTS.find(x => x.slug === seg[1]);
+    if (p) {
+      html = projectView(p);
+      title = `${p.title} — Elle Otgonbayar`;
+      activeNav = "home";
+    } else {
+      html = homeView();
+      title = "Egshiglen (Elle) Otgonbayar — Fashion & Technical Designer";
+    }
+  } else {
+    html = homeView();
+    title = "Egshiglen (Elle) Otgonbayar — Fashion & Technical Designer";
+  }
+  if (scrollTarget) activeNav = scrollTarget;
+
+  const swap = () => {
+    main.innerHTML = html;
+    document.title = title;
+    $$("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === activeNav));
+    $("#peek").classList.remove("on");
+
+    if (scrollTarget) {
+      const el = $("#" + scrollTarget);
+      if (el) el.scrollIntoView({ behavior: RM ? "auto" : "smooth" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" in document.documentElement.style ? "instant" : "auto" });
+    }
+
+    requestAnimationFrame(() => {
+      main.classList.remove("swapping");
+      document.body.classList.add("in-view");
+      observeReveals();
+      bindInteractive();
+    });
+  };
+
+  if (firstPaint || RM) {
+    firstPaint = false;
+    swap();
+  } else {
+    main.classList.add("swapping");
+    setTimeout(swap, 190);
+  }
+}
+
+addEventListener("hashchange", () => mountRoute());
+
+/* ---------- INTERSECTION REVEALS ---------- */
+let io;
+function observeReveals() {
+  if (io) io.disconnect();
+  const els = $$(".reveal");
+  if (RM) { els.forEach(e => e.classList.add("in")); return; }
+  io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: .05 });
+  els.forEach(e => io.observe(e));
+}
+
+/* ---------- ARCHIVE TOGGLE & SPECIMEN TABS ---------- */
+function bindInteractive() {
+  // Archive View Mode Toggle
+  $$("[data-view]").forEach(btn => {
+    btn.onclick = () => {
+      const mode = btn.dataset.view;
+      if (mode === archiveView) return;
+      archiveView = mode;
+      $$("[data-view]").forEach(b => {
+        const on = b.dataset.view === mode;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", on);
+      });
+      const mount = $("#archive-mount");
+      if (mount) {
+        mount.innerHTML = renderArchiveContent();
+        observeReveals();
+      }
+    };
+  });
+
+  // Technical Dossier Tabs
+  $$("[data-spec]").forEach(btn => {
+    btn.onclick = () => {
+      const i = Number(btn.dataset.spec);
+      if (i === activeSpec) return;
+      activeSpec = i;
+      $$("[data-spec]").forEach(b => {
+        const on = Number(b.dataset.spec) === i;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", on);
+      });
+      const stage = $("#spec-stage");
+      const meta = $("#spec-meta");
+      if (stage) stage.innerHTML = renderSpecimenStage();
+      if (meta) meta.innerHTML = renderSpecimenMeta();
+      bindLightboxTargets();
+    };
+  });
+
+  bindLightboxTargets();
+}
+
+/* ---------- ARCHIVAL LIGHT TABLE + 2× LOUPE ZOOM ---------- */
+const lb = $("#lb"), lbimg = $("#lbimg"), lbcap = $("#lbcap"), lbcount = $("#lbcount"), lbz = $("#lbz"), lbstage = $("#lbstage");
+let gallery = [], curIdx = 0, zoomed = false;
+
+function bindLightboxTargets() {
+  const imgs = $$("[data-zoom] img, [data-spec-zoom] img");
+  gallery = imgs;
+  imgs.forEach((im, i) => {
+    im.parentElement.onclick = () => openLB(i);
+  });
+}
+
+function setZoom(state) {
+  zoomed = state;
+  lb.classList.toggle("zoomed", zoomed);
+  lbz.classList.toggle("active", zoomed);
+  lbz.textContent = zoomed ? "Reset 1×" : "Loupe 2×";
+  if (!zoomed) lbimg.style.transformOrigin = "50% 50%";
+}
+
+function paintLB() {
+  setZoom(false);
+  const im = gallery[curIdx];
+  if (!im) return;
+  lbimg.src = im.currentSrc || im.src;
+  lbimg.alt = im.alt || "";
+  lbcap.textContent = im.alt || im.dataset.label || "";
+  const code = im.dataset.pl ? `${im.dataset.pl} · ` : "";
+  lbcount.textContent = `${code}${String(curIdx + 1).padStart(2, "0")} / ${String(gallery.length).padStart(2, "0")}`;
+}
+
+function openLB(i) {
+  curIdx = i;
+  paintLB();
+  lb.classList.add("on");
+  document.body.classList.add("lock");
+  $("#lbx").focus();
+}
+
+function closeLB() {
+  setZoom(false);
+  lb.classList.remove("on");
+  document.body.classList.remove("lock");
+}
+
+lbimg.onclick = e => {
+  e.stopPropagation();
+  if (!zoomed) {
+    const r = lbimg.getBoundingClientRect();
+    const xp = ((e.clientX - r.left) / r.width) * 100;
+    const yp = ((e.clientY - r.top) / r.height) * 100;
+    lbimg.style.transformOrigin = `${xp}% ${yp}%`;
+  }
+  setZoom(!zoomed);
+};
+
+lbstage.addEventListener("mousemove", e => {
+  if (!zoomed) return;
+  const r = lbimg.getBoundingClientRect();
+  const xp = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+  const yp = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+  lbimg.style.transformOrigin = `${xp}% ${yp}%`;
+});
+
+lbz.onclick = () => setZoom(!zoomed);
+$("#lbx").onclick = closeLB;
+$("#lbp").onclick = () => { curIdx = (curIdx - 1 + gallery.length) % gallery.length; paintLB(); };
+$("#lbn").onclick = () => { curIdx = (curIdx + 1) % gallery.length; paintLB(); };
+lbstage.onclick = e => { if (e.target === lbstage) closeLB(); };
+
+addEventListener("keydown", e => {
+  if (!lb.classList.contains("on")) return;
+  if (e.key === "Escape") closeLB();
+  if (e.key === "ArrowLeft") $("#lbp").click();
+  if (e.key === "ArrowRight") $("#lbn").click();
+  if (e.key === "z" || e.key === "Z") setZoom(!zoomed);
+});
+
+/* ---------- FLOATING ARCHIVAL PLATE PREVIEW (INDEX MODE) ---------- */
+const peek = $("#peek"), peekImg = $("#peek img"), peekCode = $("#peek-code"), peekSeason = $("#peek-season");
+let px = 0, py = 0, tx = 0, ty = 0;
+
+if (matchMedia("(hover:hover) and (pointer:fine)").matches && !RM) {
+  addEventListener("mousemove", e => {
+    tx = Math.min(innerWidth - 304, e.clientX + 28);
+    ty = Math.max(72, Math.min(innerHeight - 380, e.clientY - 170));
+  });
+  (function loop() {
+    px += (tx - px) * .14;
+    py += (ty - py) * .14;
+    peek.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+    requestAnimationFrame(loop);
+  })();
+
+  document.addEventListener("mouseover", e => {
+    const r = e.target.closest(".idx-row");
+    if (!r) return;
+    peekImg.dataset.fb = "";
+    peekImg.dataset.label = r.dataset.label;
+    peekImg.dataset.sub = "ARCHIVE PREVIEW";
+    peekImg.dataset.accent = r.dataset.accent;
+    peekImg.src = r.dataset.thumb;
+    peekCode.textContent = "PL. " + r.dataset.code;
+    peekSeason.textContent = r.dataset.season;
+    peek.classList.add("on");
+  });
+
+  document.addEventListener("mouseout", e => {
+    if (e.target.closest(".idx-row") && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(".idx-row"))) {
+      peek.classList.remove("on");
+    }
+  });
+}
+
+/* ---------- GLOBAL CLICKS: SCROLL, JUMP, COPY EMAIL, MOBILE DRAWER ---------- */
+const drawer = $("#drawer"), menuOpen = $("#menu-open"), menuClose = $("#menu-close");
+function setDrawer(open) {
+  drawer.classList.toggle("on", open);
+  drawer.setAttribute("aria-hidden", !open);
+  menuOpen.setAttribute("aria-expanded", open);
+  document.body.classList.toggle("lock", open);
+}
+menuOpen.onclick = () => setDrawer(true);
+menuClose.onclick = () => setDrawer(false);
+
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-close]")) setDrawer(false);
+
+  const sc = e.target.closest("[data-scroll]");
+  if (sc) {
+    const target = $("#" + sc.dataset.scroll);
+    if (target) {
+      target.scrollIntoView({ behavior: RM ? "auto" : "smooth" });
+      const navTarget = sc.dataset.scroll === "archive" ? "home" : sc.dataset.scroll;
+      if ($$("[data-nav]").some(a => a.dataset.nav === navTarget)) {
+        $$("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === navTarget));
+      }
+    }
+    return;
+  }
+
+  const jp = e.target.closest("[data-jump]");
+  if (jp) {
+    const id = jp.dataset.jump;
+    const onHomeRoute = !location.hash || location.hash === "#/" || location.hash === "#";
+    if (id === "home") {
+      if (!onHomeRoute) {
+        history.pushState(null, "", "#/");
+        mountRoute();
+      } else {
+        window.scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" });
+        $$("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === "home"));
+      }
+    } else if (!onHomeRoute) {
+      history.pushState(null, "", "#/");
+      mountRoute(id);
+    } else {
+      const el = $("#" + id);
+      if (el) {
+        el.scrollIntoView({ behavior: RM ? "auto" : "smooth" });
+        $$("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === id));
+      }
+    }
+    return;
+  }
+
+  const cp = e.target.closest("[data-copy]");
+  if (cp) {
+    const val = cp.dataset.copy;
+    const orig = cp.textContent;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(val).then(() => {
+        cp.textContent = "Copied";
+        setTimeout(() => { cp.textContent = orig; }, 1800);
+      });
+    }
+  }
+});
+
+/* ---------- READING PROGRESS & LIVE NEW YORK ATELIER TIME ---------- */
+addEventListener("scroll", () => {
+  const d = document.documentElement, max = d.scrollHeight - innerHeight;
+  $("#bar").style.width = (max > 0 ? (d.scrollTop / max) * 100 : 0) + "%";
+}, { passive: true });
+
+function tickNYC() {
+  const el = $("#nyc-time");
+  if (!el) return;
+  try {
+    const t = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hour12: false
+    }).format(new Date());
+    el.textContent = `NYC ${t}`;
+  } catch (_) {
+    el.textContent = "NEW YORK";
+  }
+}
+tickNYC();
+setInterval(tickNYC, 30000);
+$("#yr").textContent = new Date().getFullYear();
+
+/* Boot immediately — zero artificial preloader delay */
+mountRoute();
+</script>
 </body>
 </html>
