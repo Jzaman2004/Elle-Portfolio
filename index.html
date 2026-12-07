@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hi Elle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(244, 114, 182, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(251, 207, 232, 0.28), transparent 45%);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #111111;
+      padding: 2rem;
+    }
+
+    .card {
+      max-width: 780px;
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid #111111;
+      border-radius: 20px;
+      padding: 4rem 4.5rem;
+      box-shadow: 10px 10px 0px #f472b6;
+      position: relative;
+    }
+
+    .accent-bar {
+      width: 48px;
+      height: 4px;
+      background: #f472b6;
+      border-radius: 999px;
+      margin-bottom: 2rem;
+    }
+
+    .message {
+      font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+      line-height: 1.55;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #111111;
+    }
+
+    .name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      color: #db2777;
+    }
+
+    .signature {
+      display: inline-block;
+      margin-top: 1.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111111;
+      background: #fce7f3;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid #111111;
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        padding: 2.5rem 2rem;
+        box-shadow: 6px 6px 0px #f472b6;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="accent-bar"></div>
+    <p class="message">
+      Hi <span class="name">Elle</span>, I’d be happy to help you build a portfolio page on this domain if you want
+      <br />
+      <span class="signature">— Jawad</span>
+    </p>
+  </main>
+</body>
+</html>
