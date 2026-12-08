@@ -269,16 +269,12 @@ body.in-view .hero-title .ln > span { transform: translateY(0); }
   position: relative; flex: 1; overflow: hidden; background: var(--stone); cursor: zoom-in;
 }
 .hero-plate-frame img {
-  width: 100%; height: 100%; object-fit: cover; object-position: center 15%;
-  clip-path: inset(0 0 100% 0); transform: scale(1.06);
+  width: 100%; height: 100%; object-fit: contain; object-position: center;
+  clip-path: inset(0 0 100% 0); transform: scale(1);
   transition: clip-path 1.15s var(--ease) .14s, transform 1.35s var(--ease) .14s;
 }
 body.in-view .hero-plate-frame img { clip-path: inset(0 0 0 0); transform: scale(1); }
-.hero-plate-frame:hover img { transform: scale(1.022); transition: transform .9s var(--ease); }
-.hero-plate-cap {
-  display: flex; justify-content: space-between; align-items: center; gap: 12px;
-  padding-top: 10px;
-}
+.hero-plate-frame:hover img { transform: scale(1); transition: transform .9s var(--ease); }
 
 @media (max-width: 960px) {
   .hero { min-height: auto; }
@@ -402,7 +398,6 @@ body.in-view .hero-plate-frame img { clip-path: inset(0 0 0 0); transform: scale
 #peek .peek-frame { aspect-ratio: 4/3; overflow: hidden; background: var(--stone); display: grid; place-items: center; }
 #peek img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
 #peek.peek-board img { object-fit: contain; background: var(--paper); padding: 4px; }
-#peek .peek-bar { display: flex; justify-content: space-between; padding-top: 7px; }
 @media (hover: none) { #peek { display: none; } }
 
 /* =========================================================================
@@ -452,10 +447,6 @@ body.in-view .hero-plate-frame img { clip-path: inset(0 0 0 0); transform: scale
   transition: opacity .3s var(--ease), transform .7s var(--ease);
 }
 .drafting-img-wrap:hover img { transform: scale(1.016); }
-.drafting-foot {
-  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-  margin-top: 12px;
-}
 
 @media (max-width: 940px) {
   .dossier-grid { grid-template-columns: 1fr; }
@@ -497,6 +488,21 @@ body.in-view .hero-plate-frame img { clip-path: inset(0 0 0 0); transform: scale
   width: 100%; height: auto; object-fit: contain; object-position: center;
 }
 
+/* Uncropped mode: full natural image ratio for studio photography */
+.fig.uncropped .fig-wrap {
+  aspect-ratio: auto;
+  background: var(--stone);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.fig.uncropped .fig-wrap img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+.fig.uncropped[data-zoom]:hover .fig-wrap img { transform: none; }
+
 /* Doc mode: crisp white drafting sheet, native aspect ratio, never cropped */
 .fig.doc .fig-wrap {
   aspect-ratio: auto; background: #fff; border: 1px solid var(--line-strong);
@@ -506,12 +512,6 @@ body.in-view .hero-plate-frame img { clip-path: inset(0 0 0 0); transform: scale
   width: 100%; height: auto; object-fit: contain; object-position: center;
 }
 
-.fig figcaption {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-  margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line);
-}
-.fig figcaption .cap-text { font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; }
-
 /* Asymmetric Print Spreads */
 .spread-7-5 { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(18px, 2.8vw, 40px); align-items: start; }
 .spread-7-5 > :nth-child(2) { margin-top: clamp(0px, 5vw, 76px); }
@@ -520,10 +520,17 @@ body.in-view .hero-plate-frame img { clip-path: inset(0 0 0 0); transform: scale
 .duo-even { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 32px); align-items: start; }
 .trio-stagger { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 28px); align-items: start; }
 .trio-stagger > :nth-child(2) { margin-top: clamp(0px, 3vw, 40px); }
+.trio-even {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(12px, 1.6vw, 22px);
+  align-items: start;
+}
+.trio-even .fig.board .fig-wrap { padding: 6px; }
 .inset-plate { max-width: 78%; margin-left: auto; }
 
 @media (max-width: 780px) {
-  .spread-7-5, .spread-5-7, .duo-even, .trio-stagger { grid-template-columns: 1fr; }
+  .spread-7-5, .spread-5-7, .duo-even, .trio-stagger, .trio-even { grid-template-columns: 1fr; }
   .spread-7-5 > :nth-child(2), .spread-5-7 > :nth-child(1), .trio-stagger > :nth-child(2) { margin-top: 0; }
   .inset-plate { max-width: 100%; }
 }
@@ -558,6 +565,66 @@ body.in-view .hero-plate-frame img { clip-path: inset(0 0 0 0); transform: scale
   width: auto; max-width: min(100%, 1180px); max-height: 74vh; height: auto;
   object-fit: contain; background: var(--paper); border: 1px solid var(--line); padding: 10px;
 }
+.case-cover.contain-cover {
+  height: auto;
+  padding: clamp(24px, 4vw, 56px) var(--pad);
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 76px);
+  align-items: center;
+  background: var(--stone);
+  overflow: visible;
+}
+.case-cover.contain-cover img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(62vh, 640px);
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  justify-self: center;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.contain-cover-note {
+  min-height: min(62vh, 640px);
+  max-width: 48ch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  border-left: 1px solid var(--line);
+  padding-left: clamp(24px, 5vw, 72px);
+}
+.contain-cover-note .mono { color: var(--muted); }
+.contain-cover-title {
+  margin: clamp(28px, 4vw, 54px) 0 18px;
+  font-size: clamp(2.4rem, 5vw, 5.2rem);
+  font-weight: 600;
+  line-height: .98;
+  letter-spacing: -.04em;
+}
+.contain-cover-copy {
+  max-width: 34ch;
+  margin-bottom: clamp(28px, 4vw, 54px);
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+@media (max-width: 860px) {
+  .case-cover.contain-cover { grid-template-columns: 1fr; gap: 28px; }
+  .case-cover.contain-cover img { max-height: min(58vh, 560px); }
+  .contain-cover-note {
+    min-height: 0;
+    max-width: none;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 24px 0 0;
+  }
+  .contain-cover-title { margin: 22px 0 12px; }
+  .contain-cover-copy { margin-bottom: 24px; }
+}
 
 .case-body {
   display: grid; grid-template-columns: 248px 1fr; gap: clamp(32px, 5vw, 88px);
@@ -586,12 +653,19 @@ body.in-view .hero-plate-frame img { clip-path: inset(0 0 0 0); transform: scale
 }
 
 .pull-quote {
-  margin: 0; padding: 6px 0 6px clamp(20px, 3vw, 38px);
-  border-left: 1.5px solid var(--accent); max-width: 34ch;
+  margin: 0;
+  padding: 4px 0 4px clamp(16px, 2vw, 24px);
+  border-left: 1.5px solid var(--accent);
+  max-width: 58ch;
 }
 .pull-quote p {
-  font-family: var(--sans); font-weight: 500;
-  font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.18; letter-spacing: -.02em; color: var(--ink); margin-bottom: 12px;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  line-height: 1.48;
+  letter-spacing: -.015em;
+  color: var(--ink);
+  margin-bottom: 8px;
 }
 
 /* Drafting Spec Table */
@@ -759,10 +833,9 @@ footer .mono { color: rgba(244, 240, 232, .5); }
 
 .lb-foot {
   display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
-  padding: 14px var(--pad); border-top: 1px solid rgba(244, 240, 232, .14);
+  padding: 14px var(--pad);
 }
 .lb-foot .mono { color: rgba(244, 240, 232, .55); }
-#lbcap { font-size: 13.5px; color: rgba(244, 240, 232, .88); }
 
 /* =========================================================================
    TACTILE PAPER-CURTAIN REVEALS
@@ -868,12 +941,10 @@ footer .mono { color: rgba(244, 240, 232, .5); }
 
 <div id="peek" aria-hidden="true">
   <div class="peek-frame"><img alt=""></div>
-  <div class="peek-bar"><span class="mono" id="peek-code">01</span><span class="mono" id="peek-season">SS26</span></div>
 </div>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Archival plate viewer">
   <div class="lb-bar">
-    <span class="mono" id="lbcount">PL. 01 / 01</span>
     <div class="lb-controls">
       <button class="lb-btn" id="lbz" title="Toggle 2x Loupe Zoom (Z)">Loupe 2×</button>
       <button class="lb-btn" id="lbp" title="Previous (Left Arrow)">← Prev</button>
@@ -885,7 +956,6 @@ footer .mono { color: rgba(244, 240, 232, .5); }
     <div class="lb-frame"><img id="lbimg" alt=""></div>
   </div>
   <div class="lb-foot">
-    <span id="lbcap"></span>
     <span class="mono" id="lbhint">Click or tap image (or press Z) for 2× Loupe inspection</span>
   </div>
 </div>
@@ -1029,28 +1099,28 @@ const PROJECTS = [
     role: "Concept, design, structured draping, sample construction",
     tools: "Structured draping, surface embellishment, iterative fittings, sample sewing",
     deliv: "Concept collage · silhouette development · live fittings · finished look · lookbook editorial",
-    cover: "harmonic-threads/01-look-hero.jpg",
-    coverFit: "cover",
-    thumb: "harmonic-threads/01-look-hero.jpg",
-    cardFit: "cover",
+    cover: "harmonic-threads/Elle_0475.jpg",
+    coverFit: "contain",
+    thumb: "harmonic-threads/Elle_0475.jpg",
+    cardFit: "board",
     homeRatio: "4/5",
     intro: "A collection inspired by the space between presence and absence—exploring emotional drift, quiet detachment, and the feeling of floating beyond time through shape, volume, and movement.",
     blocks: [
       ["text", "01 — Concept", "Inspired by Radiohead's \"How to Disappear Completely\" (Kid A), this capstone collection explores the feeling of being present yet distant—floating between reality and escape, where the world feels loud and quiet at the same time.\nOversized silhouettes, soft shapes, and sheer layered extensions express emotional drift, detachment, and existing outside of time and self."],
-      ["full", "harmonic-threads/01-look-hero.jpg", "Look 01 — finished capstone look with structured sheer layering and draped volume", "photo"],
+      ["full", "harmonic-threads/Elle_0475.jpg", "Look 01 — finished capstone look with structured sheer layering and draped volume", "uncropped"],
       ["spread75",
-        ["harmonic-threads/02-look-movement.jpg", "Look 01 — movement and suspended silhouette volume", "photo"],
-        ["harmonic-threads/03-look-drape.jpg", "Sheer layered extension drifting beyond the core form", "photo"]
+        ["harmonic-threads/Elle_0476.jpg", "Look 01 — movement and suspended silhouette volume", "uncropped"],
+        ["harmonic-threads/Elle_0478.jpg", "Sheer layered extension drifting beyond the core form", "uncropped"]
       ],
       ["quote", "Exploring emotional drift, quiet detachment, and the feeling of floating beyond time through shape, volume, and movement.", "Harmonic Threads — AAS Capstone, 03.20.2026 · NY"],
-      ["inset", "harmonic-threads/04-look-detail.jpg", "Look 01 — proportion and surface construction study", "photo"],
-      ["text", "02 — Concept & Process Boards", "Developed at FIT through structured draping on the dress form, fabric manipulation, and iterative live fittings. Sheer outer layers are stabilized at structural seams so floating contours hold their shape without collapsing against the body."],
+      ["inset", "harmonic-threads/Elle_0481.jpg", "Look 01 — proportion and surface construction study", "uncropped"],
+      ["text", "02 — Mood, Concept & Process Boards", "Developed at FIT through structured draping on the dress form, fabric manipulation, and iterative live fittings. Sheer outer layers are stabilized at structural seams so floating contours hold their shape without collapsing against the body."],
+      ["full", "harmonic-threads/06-board-opening.jpg", "Mood board — Under the Skin · Spring 2027 visual atmosphere", "board"],
       ["full", "harmonic-threads/05-concept-kida.jpg", "Concept board — Radiohead's \"How to Disappear Completely\" (Kid A) collage and thesis", "board"],
       ["duo",
-        ["harmonic-threads/06-board-opening.jpg", "Collection title and visual atmosphere board", "board"],
-        ["harmonic-threads/07-board-process.jpg", "Silhouette, proportion, and draping development board", "board"]
+        ["harmonic-threads/07-board-process.jpg", "Silhouette, proportion, and draping development board", "board"],
+        ["harmonic-threads/08-board-editorial.jpg", "Editorial layout and presentation spread", "board"]
       ],
-      ["full", "harmonic-threads/08-board-editorial.jpg", "Editorial layout and presentation spread", "board"],
       ["steps", ["Audio & visual concept", "Collage & thesis", "Proportion studies", "Structured draping", "Fabric manipulation", "Live fittings", "Finished garment & lookbook"]]
     ]
   },
@@ -1102,19 +1172,10 @@ const PROJECTS = [
         ["petals-of-the-past/06-fabric-standards-2.jpg", "Fabric Standard Page II — Fabrics 07–12 (B&J Fabrics, USA): Nylon Rib Knit, Poly/Cotton Lining, Twill Lining, Cotton Pocketing, Merino Wool, Silk Taffeta", "board"]
       ],
       ["text", "02 — Gerber Technology PLM Technical Package (Style EO-1BT3684)", "Look EO-004 (FD244-101-EO-DenimBottom) is fully engineered in Gerber Technology PLM for Missy size range 0–20. Every production sheet below is presented uncropped on a drafting frame—click any plate for 2× Loupe inspection of stitch callouts, material codes, and graded tolerances."],
-      ["specs", "Gerber PLM Production Summary — Style EO-1BT3684", [
-        ["PLM Style / Desc.", "EO-1BT3684 · FD244-101-EO-DenimBottom · Bottoms · Missy 0–20 · Due 4/21/2026"],
-        ["Seasonal Colorways", "CLR0000038303 EO-Memory · CLR0000038307 EO-Cinnamon (paired w/ EO-Midnight, EO-Sage & Silver Button CLR0000038973)"],
-        ["Main Materials", "EO-WOV12043 100% Cotton Bull Denim (A: Panels, Yoke, Patch Pockets) · EO-WOV12044 100% Cotton Pocketing (B: Front Pocket Bag)"],
-        ["Thread & Hardware", "EO-NOT00624 100% Spun Cotton Thread · EO-THR02592 Burnt Orange Running-Stitch Thread · EO-NOT00644 27L Zinc Alloy Metal Shank Button"],
-        ["Key Construction", "1/4\" DN Flat Felled Chainstitch (rises, back yoke, inseam, angled panels) · 1/4\" DN Coverstitch Belt Loops w/ Bartacks · SN Edge Stitch Side Seam"],
-        ["Artwork & Grading", "7\" × 18\" Left-Leg Botanical Embroidery · Imperial POM Chart JD000–JD022 across Missy Sizes 0–20 with ±1/8\" to ±1/2\" tolerances"]
-      ]],
       ["duo",
         ["petals-of-the-past/07-plm-cover.png", "PLM P.01 — Tech Pack Cover Page (Style EO-1BT3684, Missy 0–20)", "doc"],
         ["petals-of-the-past/08-plm-colorways.png", "PLM P.02 — Seasonal Colorways (CLR0000038303 EO-Memory & CLR0000038307 EO-Cinnamon)", "doc"]
       ],
-      ["full", "petals-of-the-past/09-plm-cad-flats.png", "PLM P.03 — Front & Back Adobe Illustrator CAD Design Flats", "doc"],
       ["duo",
         ["petals-of-the-past/10-plm-bom.png", "PLM P.05 — Bill of Materials (Wovens, Threads, and Notions)", "doc"],
         ["petals-of-the-past/11-plm-bom-swatches.png", "PLM P.07 — BOM & Colorway Swatch Matrix with Material Images", "doc"]
@@ -1155,19 +1216,13 @@ const PROJECTS = [
     intro: "Inspired by alien flowers and the symbolic meanings behind them—balancing the unfamiliar and the delicate through vibrant chromatic energy, soft pastel tones, sculptural pleating, and sheer organza volume.",
     blocks: [
       ["text", "01 — Philosophy & Market Positioning", "Xenoflora explores the balance between the unfamiliar and the delicate by pairing bright, vivid colors—representing energy and otherworldly life—with soft pastel tones that carry quiet emotional depth. Transforming floral meanings into futuristic silhouettes, textures, and forms, the collection imagines a surreal space where nature and fantasy coexist.\nPositioned within the avant-garde fashion market, the silhouette language draws on Iris van Herpen's biomorphic, fluid forms and Issey Miyake's structured pleating and textile experimentation."],
+      ["quote", "Transforming floral meanings into sculptural silhouettes where nature and fantasy coexist.", "Xenoflora — SS27 Philosophy"],
       ["full", "xenoflora/01-key-art.jpg", "Key art — Xenoflora Spring/Summer 2027", "board"],
+      ["full", "xenoflora/02-mood.jpg", "Mood board — color & atmosphere study", "board"],
       ["duo",
-        ["xenoflora/02-mood.jpg", "Mood & color atmosphere study", "board"],
-        ["xenoflora/03-philosophy.jpg", "Collection philosophy — alien flora and chromatic balance", "board"]
+        ["xenoflora/03-philosophy.jpg", "Collection philosophy — alien flora and chromatic balance", "board"],
+        ["xenoflora/04-market-research.jpg", "Avant-garde market research — Iris van Herpen (biomorphic form) & Issey Miyake (structured pleating)", "board"]
       ],
-      ["full", "xenoflora/04-market-research.jpg", "Avant-garde market research — Iris van Herpen (biomorphic form) & Issey Miyake (structured pleating)", "board"],
-      ["specs", "Floral Symbolism & Garment Architecture", [
-        ["Aspiration & Vitality", "High-chroma color accents and upward-sweeping structural lines"],
-        ["Exotic Beauty", "Asymmetric petal cuts and sculptural layered collars"],
-        ["Love & Devotion", "Soft pastel layering and translucent chiffon/organza veils"],
-        ["Protection", "Structured knife pleating and architectural outer shells"],
-        ["Adaptation & Joy", "Mobile pleated volume, sheer depth, and responsive surface texture"]
-      ]],
       ["duo",
         ["xenoflora/05-symbolism-matrix.jpg", "Floral symbolism matrix — Aspiration & Vitality, Exotic Beauty, Love & Devotion, Protection, Adaptation, Joy", "board"],
         ["xenoflora/06-muse.jpg", "Collection muse and target customer study", "board"]
@@ -1180,20 +1235,16 @@ const PROJECTS = [
         ["xenoflora/09-silhouette-dev-1.jpg", "Silhouette development I — biomorphic volume studies", "board"],
         ["xenoflora/10-silhouette-dev-2.jpg", "Silhouette development II — pleating, ruffles, and organza mechanics", "board"]
       ],
-      ["duo",
-        ["xenoflora/11-sketches-1.jpg", "Design sketches I — silhouette exploration", "board"],
-        ["xenoflora/12-sketches-2.jpg", "Design sketches II — look refinement", "board"]
-      ],
-      ["trio",
-        ["xenoflora/13-lineup-1.jpg", "Illustrated Lineup I", "board"],
-        ["xenoflora/14-lineup-2.jpg", "Illustrated Lineup II", "board"],
-        ["xenoflora/15-lineup-3.jpg", "Illustrated Lineup III", "board"]
+      ["trioEven",
+        ["xenoflora/11-sketches-1.jpg", "Final Illustrated Lineup I — Looks 01–05", "board"],
+        ["xenoflora/12-sketches-2.jpg", "Final Illustrated Lineup II — Looks 06–10", "board"],
+        ["xenoflora/13-lineup-1.jpg", "Final Illustrated Lineup III — Looks 11–15", "board"]
       ],
       ["duo",
-        ["xenoflora/16-cad-flats-1.png", "Technical CAD Flats I — front and back garment schematics", "doc"],
-        ["xenoflora/17-cad-flats-2.png", "Technical CAD Flats II — closures, pleating, and construction lines", "doc"]
+        ["xenoflora/14-lineup-2.jpg", "Look & Technical Flat Pairing I", "board"],
+        ["xenoflora/15-lineup-3.jpg", "Look & Technical Flat Pairing II", "board"]
       ],
-      ["quote", "Transforming floral meanings into sculptural silhouettes where nature and fantasy coexist.", "Xenoflora — SS27 Philosophy"]
+      ["full", "xenoflora/16-cad-flats-1.png", "Technical CAD Flats — front and back garment schematics", "doc"]
     ]
   },
   {
@@ -1217,18 +1268,14 @@ const PROJECTS = [
     intro: "Drawing from Elsa Schiaparelli's 1920s Paris collaboration with Salvador Dalí—the Lobster Dress, Shoe Hat, and Shocking Pink—Metamorphosis introduces ants as a surrealist motif of time, obsession, and decay reimagined into transformation, structure, and surreal beauty.",
     blocks: [
       ["text", "01 — Archival Inquiry", "In 1920s Paris, Elsa Schiaparelli turned fashion into art—combining surrealism, \"Shocking Pink,\" and displaced silhouettes in her collaboration with Salvador Dalí on icons like the Lobster Dress and Shoe Hat.\nMetamorphosis returns to that dialogue through a recurring Dalí motif: ants. Often symbolizing time, obsession, and decay in Dalí's canvases, they are reimagined here as a structural language of transformation, articulated geometry, and surreal beauty."],
+      ["quote", "Often seen in Dalí's work, ants represent decay, time, and obsession. Here, they become a symbol of transformation, structure, and surreal beauty.", "Metamorphosis — Concept Board, 2025"],
       ["full", "metamorphosis/01-cover.jpg", "Opening board — Metamorphosis Fall/Winter 2025", "board"],
       ["full", "metamorphosis/02-concept-schiaparelli.jpg", "Concept narrative — Elsa Schiaparelli × Salvador Dalí and the ant motif", "board"],
-      ["duo",
-        ["metamorphosis/03-mood-research.jpg", "Mood & archival collage — surrealist proportion and ephemera", "board"],
-        ["metamorphosis/04-process-studies.jpg", "Process studies — entomological structure and silhouette displacement", "board"]
-      ],
-      ["duo",
-        ["metamorphosis/05-color-swatches.jpg", "Color calibration and textile swatches", "board"],
-        ["metamorphosis/06-silhouette-sketches.jpg", "Silhouette development sketches", "board"]
-      ],
-      ["full", "metamorphosis/07-final-lineup.jpg", "Final illustrated lineup — Fall/Winter 2025", "board"],
-      ["quote", "Often seen in Dalí's work, ants represent decay, time, and obsession. Here, they become a symbol of transformation, structure, and surreal beauty.", "Metamorphosis — Concept Board, 2025"]
+      ["full", "metamorphosis/03-mood-research.jpg", "Color palette & textile swatches", "board"],
+      ["full", "metamorphosis/04-process-studies.jpg", "Customer profile — surrealist mood & muse collage", "board"],
+      ["full", "metamorphosis/05-color-swatches.jpg", "Design development — silhouette & proportion sketches", "board"],
+      ["full", "metamorphosis/06-silhouette-sketches.jpg", "Illustrated collection lineup", "board"],
+      ["full", "metamorphosis/07-final-lineup.jpg", "Final illustrated lineup — Fall/Winter 2025", "board"]
     ]
   }
 ];
@@ -1284,9 +1331,9 @@ document.addEventListener("error", e => {
 function fig(o) {
   plateCounter += 1;
   const pl = "PL. " + String(plateCounter).padStart(2, "0");
-  const modeCls = o.fit === "doc" ? " doc" : (o.fit === "board" ? " board" : "");
+  const modeCls = o.fit === "doc" ? " doc" : (o.fit === "board" ? " board" : (o.fit === "uncropped" ? " uncropped" : ""));
   const cls = "fig" + modeCls + " plate-reveal reveal" + (o.cls ? " " + o.cls : "");
-  const ratioAttr = (o.fit === "doc" || o.fit === "board") ? "" : ` style="--ratio:${o.ratio || "4/5"}"`;
+  const ratioAttr = (o.fit === "doc" || o.fit === "board" || o.fit === "uncropped") ? "" : ` style="--ratio:${o.ratio || "4/5"}"`;
   const paperFlag = (o.fit === "doc" || o.fit === "board") ? "1" : "0";
   return `<figure class="${cls}" data-zoom${ratioAttr}>
     <div class="fig-wrap">
@@ -1299,7 +1346,6 @@ function fig(o) {
            ${o.portrait ? 'data-portrait="1"' : ""}
            loading="lazy" decoding="async">
     </div>
-    ${o.cap ? `<figcaption><span class="cap-text">${esc(o.cap)}</span><span class="mono">${pl}</span></figcaption>` : ""}
   </figure>`;
 }
 
@@ -1340,6 +1386,11 @@ function renderBlock(b, p) {
   if (k === "trio") {
     return `<div class="trio-stagger">
       ${b.slice(1).map(i => fig({ src: i[0], cap: i[1], fit: i[2] || "board", accent: A, label: L, ratio: "3/4" })).join("")}
+    </div>`;
+  }
+  if (k === "trioEven") {
+    return `<div class="trio-even">
+      ${b.slice(1).map(i => fig({ src: i[0], cap: i[1], fit: i[2] || "board", accent: A, label: L })).join("")}
     </div>`;
   }
   if (k === "quote") {
@@ -1423,10 +1474,6 @@ function renderSpecimenStage() {
         <img id="spec-img" src="${IMG + s.src}" alt="${esc(s.cap)}"
              data-label="Petals of the Past — EO-1BT3684" data-sub="${esc(s.label)}" data-accent="#6E2420" data-pl="${esc(s.code)}" data-paper="1">
       </div>
-      <div class="drafting-foot">
-        <span class="mono">${esc(s.code)} — ${esc(s.label)}</span>
-        <span class="mono">Click Plate for 2× Loupe ↗</span>
-      </div>
     </div>`;
 }
 
@@ -1489,10 +1536,6 @@ function homeView() {
                  data-label="Harmonic Threads" data-sub="CAPSTONE COLLECTION · 03.20.2026" data-accent="#2D2C31" data-pl="PL. 00" data-paper="0"
                  fetchpriority="high" decoding="async">
           </div>
-          <div class="hero-plate-cap">
-            <span class="mono">PL. 00 — Harmonic Threads, SS26</span>
-            <a class="mono" href="#/work/harmonic-threads" style="color:var(--ink)">View Study →</a>
-          </div>
         </div>
       </div>
     </div>
@@ -1519,7 +1562,7 @@ function homeView() {
           <span class="mono">Gerber Technology PLM — Style EO-1BT3684 · Petals of the Past (FW27)</span>
           <h2>Technical <em>Specs</em></h2>
         </div>
-        <a class="action-link" href="#/work/petals-of-the-past">Open Full Package (19 Plates) →</a>
+        <a class="action-link" href="#/work/petals-of-the-past">Open Full Package (18 Plates) →</a>
       </div>
 
       <div class="dossier-grid">
@@ -1563,7 +1606,16 @@ function projectView(p) {
   const idx = PROJECTS.indexOf(p);
   const nx = PROJECTS[(idx + 1) % PROJECTS.length];
   document.documentElement.style.setProperty("--accent", p.accent);
-  const coverCls = p.coverFit === "board" ? "case-cover board-cover" : "case-cover";
+  const coverCls = p.coverFit === "board"
+    ? "case-cover board-cover"
+    : (p.coverFit === "contain" ? "case-cover contain-cover" : "case-cover");
+  const coverNote = p.slug === "harmonic-threads" ? `
+    <div class="contain-cover-note">
+      <span class="mono">${esc(p.shortSeason)} · AAS CAPSTONE</span>
+      <p class="contain-cover-title">Between presence<br>and absence.</p>
+      <p class="contain-cover-copy">Quiet detachment, emotional drift, and the feeling of floating beyond time.</p>
+      <span class="mono">${esc(p.date)}</span>
+    </div>` : "";
 
   return `<article>
     <header class="case-head wrap">
@@ -1582,6 +1634,7 @@ function projectView(p) {
       <img src="${IMG + p.cover}" alt="${esc(p.title)} cover"
            data-label="${esc(p.title)}" data-sub="COLLECTION COVER" data-accent="${p.accent}"
            fetchpriority="high" decoding="async">
+      ${coverNote}
     </div>
 
     <div class="wrap case-body">
@@ -1826,7 +1879,7 @@ function bindInteractive() {
 }
 
 /* ---------- ARCHIVAL LIGHT TABLE + 2× LOUPE ZOOM (MOUSE + TOUCH) ---------- */
-const lb = $("#lb"), lbimg = $("#lbimg"), lbcap = $("#lbcap"), lbcount = $("#lbcount"), lbz = $("#lbz"), lbstage = $("#lbstage");
+const lb = $("#lb"), lbimg = $("#lbimg"), lbz = $("#lbz"), lbstage = $("#lbstage");
 let gallery = [], curIdx = 0, zoomed = false;
 
 function bindLightboxTargets() {
@@ -1836,7 +1889,6 @@ function bindLightboxTargets() {
       gallery = pageImgs.map(el => ({
         src: el.currentSrc || el.src,
         alt: el.alt || el.dataset.label || "",
-        pl: el.dataset.pl || "",
         paper: el.dataset.paper === "1"
       }));
       openLB(i);
@@ -1849,7 +1901,6 @@ function bindLightboxTargets() {
       gallery = SPECIMENS.map(s => ({
         src: IMG + s.src,
         alt: s.cap,
-        pl: s.code,
         paper: true
       }));
       openLB(activeSpec);
@@ -1872,9 +1923,6 @@ function paintLB() {
   lb.classList.toggle("is-paper", !!item.paper);
   lbimg.src = item.src;
   lbimg.alt = item.alt;
-  lbcap.textContent = item.alt;
-  const code = item.pl ? `${item.pl} · ` : "";
-  lbcount.textContent = `${code}${String(curIdx + 1).padStart(2, "0")} / ${String(gallery.length).padStart(2, "0")}`;
 }
 
 function openLB(i) {
@@ -1934,7 +1982,7 @@ addEventListener("keydown", e => {
 });
 
 /* ---------- FLOATING ARCHIVAL PLATE PREVIEW (INDEX MODE) ---------- */
-const peek = $("#peek"), peekImg = $("#peek img"), peekCode = $("#peek-code"), peekSeason = $("#peek-season");
+const peek = $("#peek"), peekImg = $("#peek img");
 let px = 0, py = 0, tx = 0, ty = 0;
 
 if (matchMedia("(hover:hover) and (pointer:fine)").matches && !RM) {
@@ -1958,8 +2006,6 @@ if (matchMedia("(hover:hover) and (pointer:fine)").matches && !RM) {
     peekImg.dataset.accent = r.dataset.accent;
     peek.classList.toggle("peek-board", r.dataset.fit === "board");
     peekImg.src = r.dataset.thumb;
-    peekCode.textContent = "PL. " + r.dataset.code;
-    peekSeason.textContent = r.dataset.season;
     peek.classList.add("on");
   });
 
