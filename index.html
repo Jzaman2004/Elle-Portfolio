@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Egshiglen (Elle) Otgonbayar — Assistant Fashion Designer &amp; Assistant Technical Designer</title>
-<meta name="description" content="Egshiglen (Elle) Otgonbayar is an Assistant Fashion Designer &amp; Assistant Technical Designer in New York, supporting concept development, structured draping, Adobe Illustrator CAD flats, Gerber PLM tech packs, POM specs, and fittings across womenswear, swimwear, and denim.">
+<meta name="description" content="Egshiglen (Elle) Otgonbayar is an Assistant Fashion Designer &amp; Assistant Technical Designer in New York, working across concept development, structured draping, Adobe Suite, CAD flats, PLM tech packs, and POM specs in womenswear and swimwear.">
 <meta property="og:title" content="Egshiglen (Elle) Otgonbayar — Assistant Fashion Designer &amp; Assistant Technical Designer">
-<meta property="og:description" content="New York fashion design and technical design portfolio. Womenswear, swimwear, and denim.">
+<meta property="og:description" content="New York fashion design and technical design portfolio. Womenswear and swimwear.">
 <meta property="og:image" content="assets/img/og.jpg">
 <meta property="og:url" content="https://www.egshiglenotgonbayar.com">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Egshiglen (Elle) Otgonbayar — Assistant Fashion Designer &amp; Assistant Technical Designer">
-<meta name="twitter:description" content="New York fashion design and technical design portfolio. Womenswear, swimwear, and denim.">
+<meta name="twitter:description" content="New York fashion design and technical design portfolio. Womenswear and swimwear.">
 <meta name="twitter:image" content="assets/img/og.jpg">
 <meta name="theme-color" content="#F4F0E8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312110F'/%3E%3Ctext x='16' y='22' font-family='Helvetica Neue,Arial,sans-serif' font-size='19' font-weight='600' fill='%23F4F0E8' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
@@ -269,17 +269,27 @@ body.in-view .hero-title .ln > span { transform: translateY(0); }
   position: relative; flex: 1; overflow: hidden; background: var(--stone); cursor: zoom-in;
 }
 .hero-plate-frame img {
-  width: 100%; height: 100%; object-fit: contain; object-position: center;
-  clip-path: inset(0 0 100% 0); transform: scale(1);
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  transform-origin: 50% 100%;
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.16);
   transition: clip-path 1.15s var(--ease) .14s, transform 1.35s var(--ease) .14s;
 }
-body.in-view .hero-plate-frame img { clip-path: inset(0 0 0 0); transform: scale(1); }
-.hero-plate-frame:hover img { transform: scale(1); transition: transform .9s var(--ease); }
+body.in-view .hero-plate-frame img {
+  clip-path: inset(0 0 0 0);
+  transform: scale(1.10);
+}
+.hero-plate-frame:hover img {
+  transform: scale(1.12);
+  transition: transform .9s var(--ease);
+}
 
 @media (max-width: 960px) {
   .hero { min-height: auto; }
   .hero-stage { grid-template-columns: 1fr; gap: 28px; }
-  .hero-plate { max-height: none; min-height: 0; aspect-ratio: 4 / 5; }
+  .hero-plate { max-height: none; min-height: 0; aspect-ratio: 1 / 1; }
   .hero-ledger { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 540px) {
@@ -685,20 +695,6 @@ body.in-view .hero-plate-frame img { clip-path: inset(0 0 0 0); transform: scale
 .swatch-name { display: block; font-size: 12.5px; font-weight: 600; margin-top: 9px; line-height: 1.2; }
 .swatch-meta { display: flex; justify-content: space-between; margin-top: 4px; font-family: var(--sans); font-size: 10px; color: var(--muted); }
 
-/* Studio Process Steps */
-.steps {
-  counter-reset: st; list-style: none; padding: 0; margin: 0;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 16px;
-}
-.steps li {
-  counter-increment: st; border-top: 1px solid var(--line-strong); padding-top: 12px;
-  font-size: 13.5px; color: var(--ink-soft);
-}
-.steps li::before {
-  content: "0" counter(st); display: block; font-family: var(--sans); font-size: 10px;
-  font-weight: 500; letter-spacing: .08em; color: var(--accent); margin-bottom: 7px;
-}
-
 /* Next Collection Strip */
 .case-next {
   display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 20px;
@@ -860,7 +856,8 @@ footer .mono { color: rgba(244, 240, 232, .5); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   .reveal, .hero-title .ln > span { opacity: 1 !important; transform: none !important; }
-  .hero-plate-frame img, .plate-reveal .fig-wrap img, .plate-reveal .card-frame img { clip-path: none !important; transform: none !important; }
+  .hero-plate-frame img { clip-path: none !important; transform: scale(1.10) !important; }
+  .plate-reveal .fig-wrap img, .plate-reveal .card-frame img { clip-path: none !important; transform: none !important; }
 }
 </style>
 </head>
@@ -977,18 +974,18 @@ const ME = {
   title: "Assistant Fashion Designer & Assistant Technical Designer",
   email: "egshiglenotgonbayarr@gmail.com",
   phone: "(201) 920-4585",
-  lede: "Based in New York (originally from Mongolia), I work across concept development, structured draping, Adobe Illustrator CAD flats, Gerber PLM tech packs, POM specs, and fit sessions in womenswear, swimwear, and denim.",
+  lede: "Based in New York (originally from Mongolia), I work across concept development, structured draping, Adobe Suite, CAD flats, PLM tech packs, and POM specs in womenswear and swimwear.",
   statementA: "Concept research,",
   statementB: "production accuracy.",
   about: [
-    "Originally from Mongolia and based in New York, my work sits between studio development and factory execution—translating cultural research, silhouette proportion, and draped volume into production-ready technical packages, measurement charts, and clear vendor communication.",
-    "I currently work as an Assistant Technical Designer in Swimwear at In Mocean Group LLC, following a Fashion Design Internship in Women's Eveningwear at JS Group and an AAS in Fashion Design from FIT (May 2026, 3.87 GPA, Dean's List all semesters)."
+    "Originally from Mongolia and now based in New York, I have a background in fashion design and technical development. I enjoy working on garment construction, measurements, draping, and bringing designs from concept to production.",
+    "I currently work as an Assistant Technical Designer in Swimwear at InMocean Group LLC. Before that, I interned in Women’s Eveningwear at JS Group. I graduated from FIT with an AAS in Fashion Design in May 2026, earning a 3.87 GPA and making the Dean’s List every semester."
   ],
   experience: [
     {
       y: "Jun 2026 — Present",
       h: "Assistant Technical Designer (Swimwear)",
-      co: "In Mocean Group LLC · New York, NY",
+      co: "InMocean Group LLC · New York, NY",
       li: [
         "Author and update factory-ready tech packs, measurement charts (POM), and garment specifications across seasonal swimwear collections.",
         "Measure and evaluate fit samples, participate in fit sessions, and issue clear fit comments to resolve construction issues prior to production.",
@@ -1099,29 +1096,24 @@ const PROJECTS = [
     role: "Concept, design, structured draping, sample construction",
     tools: "Structured draping, surface embellishment, iterative fittings, sample sewing",
     deliv: "Concept collage · silhouette development · live fittings · finished look · lookbook editorial",
-    cover: "harmonic-threads/Elle_0475.jpg",
+    cover: "harmonic-threads/Elle_0478.jpg",
     coverFit: "contain",
-    thumb: "harmonic-threads/Elle_0475.jpg",
+    thumb: "harmonic-threads/Elle_0478.jpg",
     cardFit: "board",
     homeRatio: "4/5",
     intro: "A collection inspired by the space between presence and absence—exploring emotional drift, quiet detachment, and the feeling of floating beyond time through shape, volume, and movement.",
     blocks: [
-      ["text", "01 — Concept", "Inspired by Radiohead's \"How to Disappear Completely\" (Kid A), this capstone collection explores the feeling of being present yet distant—floating between reality and escape, where the world feels loud and quiet at the same time.\nOversized silhouettes, soft shapes, and sheer layered extensions express emotional drift, detachment, and existing outside of time and self."],
-      ["full", "harmonic-threads/Elle_0475.jpg", "Look 01 — finished capstone look with structured sheer layering and draped volume", "uncropped"],
+      ["full", "harmonic-threads/Elle_0478.jpg", "Look 01 — finished capstone look with structured sheer layering and draped volume", "uncropped"],
       ["spread75",
         ["harmonic-threads/Elle_0476.jpg", "Look 01 — movement and suspended silhouette volume", "uncropped"],
-        ["harmonic-threads/Elle_0478.jpg", "Sheer layered extension drifting beyond the core form", "uncropped"]
+        ["harmonic-threads/Elle_0475.jpg", "Sheer layered extension drifting beyond the core form", "uncropped"]
       ],
       ["quote", "Exploring emotional drift, quiet detachment, and the feeling of floating beyond time through shape, volume, and movement.", "Harmonic Threads — AAS Capstone, 03.20.2026 · NY"],
       ["inset", "harmonic-threads/Elle_0481.jpg", "Look 01 — proportion and surface construction study", "uncropped"],
-      ["text", "02 — Mood, Concept & Process Boards", "Developed at FIT through structured draping on the dress form, fabric manipulation, and iterative live fittings. Sheer outer layers are stabilized at structural seams so floating contours hold their shape without collapsing against the body."],
       ["full", "harmonic-threads/06-board-opening.jpg", "Mood board — Under the Skin · Spring 2027 visual atmosphere", "board"],
       ["full", "harmonic-threads/05-concept-kida.jpg", "Concept board — Radiohead's \"How to Disappear Completely\" (Kid A) collage and thesis", "board"],
-      ["duo",
-        ["harmonic-threads/07-board-process.jpg", "Silhouette, proportion, and draping development board", "board"],
-        ["harmonic-threads/08-board-editorial.jpg", "Editorial layout and presentation spread", "board"]
-      ],
-      ["steps", ["Audio & visual concept", "Collage & thesis", "Proportion studies", "Structured draping", "Fabric manipulation", "Live fittings", "Finished garment & lookbook"]]
+      ["full", "harmonic-threads/07-board-process.jpg", "Silhouette, proportion, and draping development board", "board"],
+      ["full", "harmonic-threads/08-board-editorial.jpg", "Editorial layout and presentation spread", "board"]
     ]
   },
   {
@@ -1142,9 +1134,8 @@ const PROJECTS = [
     thumb: "petals-of-the-past/03-collection-lineup.jpg",
     cardFit: "board",
     homeRatio: "4/3",
-    intro: "Rooted in the geometry and dye palette of a woven Persian rug, Petals of the Past pairs a 6-look Fall 2027 womenswear collection with a complete factory-ready Gerber Technology PLM technical package for Look EO-004 (Style EO-1BT3684, Missy Sizes 0–20).",
+    intro: "Inspired by the patterns and colors of traditional Persian rugs, Petals of the Past is a 6-look Fall 2027 womenswear collection. The collection is designed for Missy sizes 0–20.",
     blocks: [
-      ["text", "01 — Collection Concept & Lineup", "Six Fall 2027 looks built around heirloom interiors, botanical symmetry, and tactile contrast—moving from 21 oz 100% cashmere outerwear and 10 oz cotton bull denim to 2.6 oz silk charmeuse and cotton gauze. All 12 collection textiles are documented with real mill specs sourced from B&J Fabrics, USA."],
       ["full", "petals-of-the-past/01-concept-board.jpg", "Concept board — Persian rug geometry, botanical motifs, and archival mood", "board"],
       ["full", "petals-of-the-past/02-color-story.jpg", "Color story — tonal architecture extracted from woven rug dyes", "board"],
       ["full", "petals-of-the-past/03-collection-lineup.jpg", "Fall 2027 6-look collection lineup — Styles EO-001 through EO-006", "board"],
@@ -1182,8 +1173,7 @@ const PROJECTS = [
       ["full", "petals-of-the-past/16-plm-construction.png", "PLM P.12 — Construction & Stitch Callouts (Flat Felled Chainstitch, Coverstitch Belt Loops, 27L Shank Button)", "doc"],
       ["full", "petals-of-the-past/17-plm-embroidery.png", "PLM P.13 — 7\" × 18\" Left-Leg Botanical Embroidery Placement Schematic", "doc"],
       ["full", "petals-of-the-past/18-plm-pom-sheet-1.png", "PLM P.21 — Imperial POM Measurement Spec Sheet (JD000–JD021, Sizes 0–20 with ± Tolerances)", "doc"],
-      ["full", "petals-of-the-past/19-plm-pom-sheet-2.png", "PLM P.22 — Imperial POM Measurement Spec Sheet cont. (JD022 Belt Loop Length, Sizes 0–20)", "doc"],
-      ["steps", ["Persian rug research", "Color standards (01–08)", "B&J Fabrics sourcing (01–12)", "6-look lineup (EO-001–006)", "CAD flats & panel specs", "BOM & PLM colorways", "Stitch & embroidery callouts", "Imperial POM grading (0–20)"]]
+      ["full", "petals-of-the-past/19-plm-pom-sheet-2.png", "PLM P.22 — Imperial POM Measurement Spec Sheet cont. (JD022 Belt Loop Length, Sizes 0–20)", "doc"]
     ]
   },
   {
@@ -1206,7 +1196,6 @@ const PROJECTS = [
     homeRatio: "4/3",
     intro: "Inspired by alien flowers and the symbolic meanings behind them—balancing the unfamiliar and the delicate through vibrant chromatic energy, soft pastel tones, sculptural pleating, and sheer organza volume.",
     blocks: [
-      ["text", "01 — Philosophy & Market Positioning", "Xenoflora explores the balance between the unfamiliar and the delicate by pairing bright, vivid colors—representing energy and otherworldly life—with soft pastel tones that carry quiet emotional depth. Transforming floral meanings into futuristic silhouettes, textures, and forms, the collection imagines a surreal space where nature and fantasy coexist.\nPositioned within the avant-garde fashion market, the silhouette language draws on Iris van Herpen's biomorphic, fluid forms and Issey Miyake's structured pleating and textile experimentation."],
       ["quote", "Transforming floral meanings into sculptural silhouettes where nature and fantasy coexist.", "Xenoflora — SS27 Philosophy"],
       ["full", "xenoflora/01-key-art.jpg", "Key art — Xenoflora Spring/Summer 2027", "board"],
       ["full", "xenoflora/02-mood.jpg", "Mood board — color & atmosphere study", "board"],
@@ -1258,7 +1247,6 @@ const PROJECTS = [
     homeRatio: "4/3",
     intro: "Drawing from Elsa Schiaparelli's 1920s Paris collaboration with Salvador Dalí—the Lobster Dress, Shoe Hat, and Shocking Pink—Metamorphosis introduces ants as a surrealist motif of time, obsession, and decay reimagined into transformation, structure, and surreal beauty.",
     blocks: [
-      ["text", "01 — Archival Inquiry", "In 1920s Paris, Elsa Schiaparelli turned fashion into art—combining surrealism, \"Shocking Pink,\" and displaced silhouettes in her collaboration with Salvador Dalí on icons like the Lobster Dress and Shoe Hat.\nMetamorphosis returns to that dialogue through a recurring Dalí motif: ants. Often symbolizing time, obsession, and decay in Dalí's canvases, they are reimagined here as a structural language of transformation, articulated geometry, and surreal beauty."],
       ["quote", "Often seen in Dalí's work, ants represent decay, time, and obsession. Here, they become a symbol of transformation, structure, and surreal beauty.", "Metamorphosis — Concept Board, 2025"],
       ["full", "metamorphosis/01-cover.jpg", "Opening board — Metamorphosis Fall/Winter 2025", "board"],
       ["full", "metamorphosis/02-concept-schiaparelli.jpg", "Concept narrative — Elsa Schiaparelli × Salvador Dalí and the ant motif", "board"],
@@ -1405,12 +1393,6 @@ function renderBlock(b, p) {
       </div>
     </div>`;
   }
-  if (k === "steps") {
-    return `<div class="reveal">
-      <div class="blk-head"><span class="mono">Studio Workflow</span><span class="mono">${b[1].length} Stages</span></div>
-      <ol class="steps">${b[1].map(s => `<li>${esc(s)}</li>`).join("")}</ol>
-    </div>`;
-  }
   return "";
 }
 
@@ -1483,7 +1465,7 @@ function homeView() {
     <div class="hero-folio">
       <span class="mono">Portfolio Archive — Issue 01</span>
       <span class="mono">FIT AAS Fashion Design ’26 · New York</span>
-      <span class="mono">Womenswear · Swimwear · Denim</span>
+      <span class="mono">Womenswear · Swimwear</span>
     </div>
 
     <div class="hero-stage">
@@ -1507,7 +1489,7 @@ function homeView() {
         <dl class="hero-ledger">
           <div>
             <dt>Current Role</dt>
-            <dd>In Mocean Group LLC<br><span class="mono">Assistant Technical Designer (Swimwear)</span></dd>
+            <dd>InMocean Group LLC<br><span class="mono">Assistant Technical Designer (Swimwear)</span></dd>
           </div>
           <div>
             <dt>Previous</dt>
@@ -1523,7 +1505,7 @@ function homeView() {
       <div class="hero-right">
         <div class="hero-plate">
           <div class="hero-plate-frame" data-zoom>
-            <img src="${IMG}hero.jpg" alt="Harmonic Threads — FIT AAS Fashion Design Capstone Collection, Spring 2026"
+            <img src="${IMG}harmonic-threads/Elle_0478.jpg" alt="Harmonic Threads — FIT AAS Fashion Design Capstone Collection, Spring 2026"
                  data-label="Harmonic Threads" data-sub="CAPSTONE COLLECTION · 03.20.2026" data-accent="#2D2C31" data-pl="PL. 00" data-paper="0"
                  fetchpriority="high" decoding="async">
           </div>
